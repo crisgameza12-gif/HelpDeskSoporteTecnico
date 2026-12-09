@@ -1,0 +1,525 @@
+﻿@model IEnumerable<HelpDeskSoporteTecnico.Ticket>
+
+@{
+    ViewBag.Title = "Gestión de Tickets";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var categorias = ViewBag.CategoriasNombres as System.Collections.Generic.Dictionary<int, string>;
+    var usuarios = ViewBag.UsuariosNombres as System.Collections.Generic.Dictionary<int, string>;
+}
+
+<style>
+    .ticket-index-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .ticket-index-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+    .ticket-index-subtitle {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .ticket-index-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .ticket-index-header p {
+        color: #71717A;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .ticket-btn-create {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #1E1B4B;
+        color: #FFFFFF !important;
+        padding: 12px 20px;
+        border-radius: 9px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all .25s ease;
+        box-shadow: 0 6px 16px rgba(30,27,75,.15);
+        white-space: nowrap;
+    }
+
+        .ticket-btn-create:hover {
+            background: #B4532A;
+            transform: translateY(-2px);
+        }
+
+    .ticket-index-card {
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+    }
+
+        .ticket-index-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+        }
+
+    .ticket-index-card-header {
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+        .ticket-index-card-header h3 {
+            color: #1E1B4B;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+        .ticket-index-card-header span {
+            color: #71717A;
+            font-size: 12px;
+        }
+
+    .ticket-search {
+        width: 260px;
+        max-width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        background: #FAF9F6;
+        color: #1E1B4B;
+        outline: none;
+    }
+
+        .ticket-search:focus {
+            border-color: #4338CA;
+            box-shadow: 0 0 0 3px rgba(67,56,202,.12);
+        }
+
+    .ticket-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .ticket-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1050px;
+    }
+
+        .ticket-table thead {
+            background: #F4F2ED;
+        }
+
+        .ticket-table th {
+            padding: 15px 13px;
+            color: #1E1B4B;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            text-transform: uppercase;
+            border-bottom: 1px solid #E5E1D8;
+            white-space: nowrap;
+        }
+
+        .ticket-table td {
+            padding: 15px 13px;
+            color: #4B5563;
+            font-size: 13px;
+            border-bottom: 1px solid #EFECE6;
+            vertical-align: middle;
+        }
+
+        .ticket-table tbody tr:hover {
+            background: #FAF9F6;
+        }
+
+    .ticket-number {
+        display: inline-block;
+        background: #EEF2FF;
+        color: #3730A3;
+        border-radius: 7px;
+        padding: 6px 9px;
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .ticket-title {
+        color: #1E1B4B;
+        font-weight: 700;
+    }
+
+    .ticket-description {
+        display: block;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .ticket-priority {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .ticket-status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        background: #EEF2FF;
+        color: #3730A3;
+    }
+
+    .ticket-actions {
+        display: flex;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .ticket-action {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        text-decoration: none !important;
+        border: 1px solid transparent;
+        transition: all .2s ease;
+    }
+
+    .ticket-action-details {
+        background: #EEF2FF;
+        color: #3730A3 !important;
+        border-color: #C7D2FE;
+    }
+
+    .ticket-action-edit {
+        background: #FEF3C7;
+        color: #92400E !important;
+        border-color: #FDE68A;
+    }
+
+    .ticket-action-delete {
+        background: #FFF1F2;
+        color: #BE123C !important;
+        border-color: #FECDD3;
+    }
+
+    .ticket-action:hover {
+        transform: translateY(-2px);
+        filter: brightness(.95);
+    }
+
+    .ticket-empty {
+        padding: 45px 20px !important;
+        text-align: center;
+        color: #71717A !important;
+    }
+
+        .ticket-empty .glyphicon {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+            color: #C4B5FD;
+        }
+
+    .ticket-index-footer {
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        display: flex;
+        justify-content: space-between;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .ticket-index-container {
+            padding: 18px 12px;
+        }
+
+        .ticket-index-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .ticket-index-header h2 {
+                font-size: 24px;
+            }
+
+        .ticket-index-card-header {
+            padding: 18px;
+        }
+
+        .ticket-search {
+            width: 100%;
+        }
+
+        .ticket-index-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="ticket-index-container">
+
+    <div class="ticket-index-header">
+
+        <div>
+            <span class="ticket-index-subtitle">
+                ADMINISTRACIÓN DEL SISTEMA
+            </span>
+
+            <h2>Gestión de Tickets</h2>
+
+            <p>Administra y supervisa las solicitudes de soporte técnico.</p>
+        </div>
+
+        <div>
+            @Html.ActionLink(
+                     "＋ Crear nuevo Ticket",
+                     "Create",
+                     null,
+                     new { @class = "ticket-btn-create" }
+                 )
+        </div>
+
+    </div>
+
+    <div class="ticket-index-card">
+
+        <div class="ticket-index-card-header">
+
+            <div>
+                <h3>
+                    <span class="glyphicon glyphicon-list-alt"></span>
+                    Listado de solicitudes
+                </h3>
+
+                <span>Consulta, modifica y administra los tickets registrados.</span>
+            </div>
+
+            <input type="text"
+                   id="buscarTicket"
+                   class="ticket-search"
+                   placeholder="Buscar ticket..."
+                   autocomplete="off" />
+
+        </div>
+
+        <div class="ticket-table-wrapper">
+
+            <table class="ticket-table" id="tablaTickets">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Solicitante</th>
+                        <th>Técnico</th>
+                        <th>Fecha creación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <span class="ticket-number">
+                                        #@item.TicketId
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="ticket-title">
+                                        @item.Titulo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="ticket-description"
+                                          title="@item.Descripcion">
+                                        @item.Descripcion
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @(categorias != null && categorias.ContainsKey(item.CategoriaId)
+                                        ? categorias[item.CategoriaId]
+                                        : item.CategoriaId.ToString())
+                                </td>
+
+                                <td>
+                                    <span class="ticket-priority">
+                                        @item.Prioridad
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="ticket-status">
+                                        @item.Estado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @(usuarios != null && usuarios.ContainsKey(item.SolicitanteId)
+                                        ? usuarios[item.SolicitanteId]
+                                        : item.SolicitanteId.ToString())
+                                </td>
+
+                                <td>
+                                    @if (item.TecnicoAsignadoId.HasValue && usuarios != null && usuarios.ContainsKey(item.TecnicoAsignadoId.Value))
+                                    {
+                                        @usuarios[item.TecnicoAsignadoId.Value]
+                                    }
+                                    else
+                                    {
+                                        @(item.TecnicoAsignadoId.HasValue
+                                            ? item.TecnicoAsignadoId.ToString()
+                                            : "Sin asignar")
+                                    }
+                                </td>
+
+                                <td>
+                                    @item.FechaCreacion.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    <div class="ticket-actions">
+
+                                        @Html.ActionLink(
+                                                 " ",
+                                                 "Details",
+                                                 new { id = item.TicketId },
+                                                 new
+                                                 {
+                                                     @class = "ticket-action ticket-action-details glyphicon glyphicon-eye-open",
+                                                     title = "Ver detalles"
+                                                 }
+                                             )
+
+                                        @Html.ActionLink(
+                                                 " ",
+                                                 "Edit",
+                                                 new { id = item.TicketId },
+                                                 new
+                                                 {
+                                                     @class = "ticket-action ticket-action-edit glyphicon glyphicon-pencil",
+                                                     title = "Editar ticket"
+                                                 }
+                                             )
+
+                                        @Html.ActionLink(
+                                                 " ",
+                                                 "Delete",
+                                                 new { id = item.TicketId },
+                                                 new
+                                                 {
+                                                     @class = "ticket-action ticket-action-delete glyphicon glyphicon-trash",
+                                                     title = "Eliminar ticket"
+                                                 }
+                                             )
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="10" class="ticket-empty">
+                                <span class="glyphicon glyphicon-folder-open"></span>
+                                <strong>No hay tickets registrados.</strong>
+                                <p>Cuando registres un ticket aparecerá en esta lista.</p>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="ticket-index-footer">
+            <span>HELPDESK · GESTIÓN DE TICKETS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+
+            $("#buscarTicket").on("keyup", function () {
+
+                var valor = $(this).val().toLowerCase();
+
+                $("#tablaTickets tbody tr").each(function () {
+
+                    var contenido = $(this).text().toLowerCase();
+
+                    $(this).toggle(contenido.indexOf(valor) > -1);
+
+                });
+
+            });
+
+        });
+    </script>
+}

@@ -1,0 +1,257 @@
+﻿@{
+    ViewBag.Title = "Iniciar Sesión";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - HelpDesk | Nexus Tech Solutions</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.nexus-login-body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #2E2A72 0%, #1E1B4B 48%, #121029 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #27272A;
+        }
+
+        .nexus-login-shell {
+            width: 100%;
+            max-width: 920px;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            background: #F6F5F1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(8, 7, 20, 0.45);
+        }
+
+        .nexus-login-brand-panel {
+            background: linear-gradient(165deg, #1E1B4B 0%, #14122E 100%);
+            color: #FFFFFF;
+            padding: 40px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+            .nexus-login-brand-panel::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #4338CA 0%, #C25934 100%);
+            }
+
+        .nexus-brand-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .nexus-login-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid rgba(194, 89, 52, 0.65);
+        }
+
+        .nexus-brand-name {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #FFFFFF;
+        }
+
+        .nexus-brand-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: #E59879;
+            margin-top: 3px;
+        }
+
+        .nexus-login-brand-panel h1 {
+            font-size: 28px;
+            line-height: 1.2;
+            margin: 0 0 14px;
+            font-weight: 700;
+        }
+
+        .nexus-login-brand-panel p {
+            color: #D4D4D8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .nexus-login-panel-foot {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 11.5px;
+            color: #A1A1AA;
+        }
+
+        .nexus-login-form-panel {
+            background: #FFFFFF;
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .nexus-login-badge {
+            display: inline-block;
+            width: fit-content;
+            color: #B4532A;
+            background: #FDF1EC;
+            border: 1px solid #F7DDD2;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            margin-bottom: 12px;
+        }
+
+        .nexus-login-form-panel h2 {
+            margin: 0 0 6px;
+            color: #1E1B4B;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nexus-login-sub {
+            margin: 0 0 24px;
+            color: #6B7280;
+            font-size: 13.5px;
+        }
+
+        .nexus-field-group {
+            margin-bottom: 18px;
+        }
+
+        .nexus-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1E1B4B;
+            margin-bottom: 7px;
+        }
+
+        .nexus-input {
+            width: 100%;
+            height: 44px;
+            padding: 10px 14px;
+            background: #FAF9F6;
+            border: 1px solid #DCD6CA;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #1E1B4B;
+        }
+
+            .nexus-input:focus {
+                outline: none;
+                background: #FFFFFF;
+                border-color: #4338CA;
+                box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+            }
+
+        .nexus-btn-login {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 10px;
+            background: #1E1B4B;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+            .nexus-btn-login:hover {
+                background: #B4532A;
+            }
+
+        .nexus-validation-error {
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            color: #BE123C;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @@media (max-width: 780px) {
+            .nexus-login-shell {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+            }
+        }
+    </style>
+</head>
+<body class="nexus-login-body">
+    <div class="nexus-login-shell">
+        <div class="nexus-login-brand-panel">
+            <div>
+                <div class="nexus-brand-top">
+                    <img src="@Url.Content("~/Imagenes/nexus-luxury-logo.png")" alt="Nexus Tech Solutions" class="nexus-login-logo" />
+                    <div>
+                        <div class="nexus-brand-name">NEXUS TECH</div>
+                        <div class="nexus-brand-tag">HelpDesk Solutions</div>
+                    </div>
+                </div>
+                <h1>Centro de Soporte y Gestión de Tickets</h1>
+                <p>Inicia sesión con tu cuenta institucional para registrar solicitudes y gestionar incidencias según tu rol.</p>
+            </div>
+            <div class="nexus-login-panel-foot">NEXUS TECH SOLUTIONS · Control de Acceso por Rol</div>
+        </div>
+
+        <div class="nexus-login-form-panel">
+            <span class="nexus-login-badge">ACCESO AL SISTEMA</span>
+            <h2>Iniciar sesión</h2>
+            <p class="nexus-login-sub">Ingresa tu nombre y contraseña.</p>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="nexus-validation-error">@ViewBag.Error</div>
+            }
+
+            <form action="@Url.Action("Index", "Login")" method="post">
+                <div class="nexus-field-group">
+                    <label for="nombre" class="nexus-label">Nombre de usuario</label>
+                    <input type="text" id="nombre" name="nombre" class="nexus-input" placeholder="Ej. Cristhopher Gamboa" required autofocus />
+                </div>
+
+                <div class="nexus-field-group">
+                    <label for="contrasena" class="nexus-label">Contraseña</label>
+                    <input type="password" id="contrasena" name="contrasena" class="nexus-input" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="nexus-btn-login">Entrar al sistema</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

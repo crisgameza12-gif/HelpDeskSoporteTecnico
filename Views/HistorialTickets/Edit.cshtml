@@ -1,0 +1,224 @@
+﻿
+@model HelpDeskSoporteTecnico.HistorialTicket
+
+@{
+    ViewBag.Title = "Editar historial";
+}
+
+<style>
+    .his-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .his-subtitle {
+        display: inline-block;
+        padding: 7px 13px;
+        background: #FCE8DF;
+        color: #B4532A;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .his-title {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 25px;
+    }
+
+    .his-card {
+        background: white;
+        border: 1px solid #E7E1D7;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(30,27,75,.06);
+        overflow: hidden;
+        max-width: 850px;
+    }
+
+    .his-card-top {
+        height: 5px;
+        background: linear-gradient(90deg,#1E1B4B,#4338CA,#B4532A);
+    }
+
+    .his-card-body {
+        padding: 28px;
+    }
+
+    .his-form-group {
+        margin-bottom: 20px;
+    }
+
+    .his-form-group label {
+        display: block;
+        color: #1E1B4B;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .his-form-control {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        background: #FAF9F6;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        color: #44403C;
+        box-sizing: border-box;
+    }
+
+    .his-form-control:focus {
+        outline: none;
+        border-color: #4338CA;
+        box-shadow: 0 0 0 3px rgba(67,56,202,.10);
+    }
+
+    textarea.his-form-control {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .his-error {
+        color: #B91C1C;
+        font-size: 12px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .his-btn {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 9px;
+        border: none;
+        text-decoration: none !important;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 8px;
+    }
+
+    .his-btn-save {
+        background: #1E1B4B;
+        color: white;
+    }
+
+    .his-btn-back {
+        background: #FCE8DF;
+        color: #B4532A;
+    }
+
+    .his-footer {
+        text-align: center;
+        color: #A8A29E;
+        font-size: 12px;
+        margin-top: 25px;
+    }
+
+    @@media(max-width:768px) {
+        .his-container {
+            padding: 15px;
+        }
+
+        .his-card-body {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="his-container">
+
+    <span class="his-subtitle">GESTIÓN DE SOPORTE</span>
+    <h2 class="his-title">Editar historial de ticket</h2>
+
+    <div class="his-card">
+        <div class="his-card-top"></div>
+
+        <div class="his-card-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(model => model.HistorialId)
+
+                @Html.ValidationSummary(true, "",
+                    new { @class = "his-error" })
+
+                <div class="his-form-group">
+                    @Html.LabelFor(model => model.TicketId, "Ticket")
+
+                    @Html.DropDownList("TicketId", null,
+                        "-- Seleccione un ticket --",
+                        new { @class = "his-form-control" })
+
+                    @Html.ValidationMessageFor(model => model.TicketId,
+                        "", new { @class = "his-error" })
+                </div>
+
+                <div class="his-form-group">
+                    @Html.LabelFor(model => model.UsuarioId, "Usuario")
+
+                    @Html.DropDownList("UsuarioId", null,
+                        "-- Seleccione un usuario --",
+                        new { @class = "his-form-control" })
+
+                    @Html.ValidationMessageFor(model => model.UsuarioId,
+                        "", new { @class = "his-error" })
+                </div>
+
+                <div class="his-form-group">
+                    @Html.LabelFor(model => model.Accion, "Acción")
+
+                    @Html.TextBoxFor(model => model.Accion,
+                        new { @class = "his-form-control" })
+
+                    @Html.ValidationMessageFor(model => model.Accion,
+                        "", new { @class = "his-error" })
+                </div>
+
+                <div class="his-form-group">
+                    @Html.LabelFor(model => model.Detalle, "Detalle")
+
+                    @Html.TextAreaFor(model => model.Detalle,
+                        new { @class = "his-form-control" })
+
+                    @Html.ValidationMessageFor(model => model.Detalle,
+                        "", new { @class = "his-error" })
+                </div>
+
+                <div class="his-form-group">
+                    @Html.LabelFor(model => model.FechaRegistro,
+                        "Fecha de registro")
+
+                    @Html.TextBoxFor(model => model.FechaRegistro,
+                        "{0:yyyy-MM-ddTHH:mm}",
+                        new {
+                            @class = "his-form-control",
+                            type = "datetime-local"
+                        })
+
+                    @Html.ValidationMessageFor(model => model.FechaRegistro,
+                        "", new { @class = "his-error" })
+                </div>
+
+                <button type="submit" class="his-btn his-btn-save">
+                    Guardar cambios
+                </button>
+
+                @Html.ActionLink("Cancelar", "Index",
+                    null,
+                    new { @class = "his-btn his-btn-back" })
+            }
+
+        </div>
+    </div>
+
+    <div class="his-footer">
+        HELPDESK · HISTORIAL DE TICKETS
+        <br />
+        Sistema de soporte técnico
+    </div>
+
+</div>

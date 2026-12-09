@@ -1,0 +1,271 @@
+﻿@{ ViewBag.Title = "Acerca de nosotros"; }
+
+
+<style>
+    .nexus-home {
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+        padding: 35px;
+        min-height: calc(100vh - 70px);
+    }
+
+    .nexus-hero {
+        background: linear-gradient(135deg,#17163D,#292568,#4338CA);
+        border-radius: 20px;
+        padding: 55px 45px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(30,27,75,.15);
+        margin-bottom: 35px;
+    }
+
+        .nexus-hero:after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 35px solid rgba(255,255,255,.06);
+            border-radius: 50%;
+            right: -70px;
+            top: -100px;
+        }
+
+    .nexus-brand {
+        color: #E9A477;
+        font-weight: 800;
+        letter-spacing: 4px;
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .nexus-hero h1 {
+        font-size: 43px;
+        font-weight: 800;
+        margin-bottom: 18px;
+        color: white;
+    }
+
+    .nexus-hero p {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #E5E4F4;
+        max-width: 750px;
+    }
+
+    .nexus-slogan {
+        color: #E9A477;
+        font-size: 19px;
+        font-weight: 700;
+        margin-top: 20px;
+    }
+
+    .nexus-section-title {
+        color: #1E1B4B;
+        font-size: 26px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .nexus-section-description {
+        color: #78716C;
+        margin-bottom: 25px;
+    }
+
+    .nexus-card {
+        background: white;
+        border: 1px solid #E7E1D7;
+        border-radius: 16px;
+        padding: 25px;
+        height: 100%;
+        box-shadow: 0 7px 20px rgba(30,27,75,.05);
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .nexus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(30,27,75,.10);
+        }
+
+    .nexus-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        background: #FCE8DF;
+        color: #B4532A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 18px;
+    }
+
+    .nexus-card h3 {
+        color: #1E1B4B;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .nexus-card p {
+        color: #78716C;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .nexus-about {
+        background: white;
+        border: 1px solid #E7E1D7;
+        border-radius: 16px;
+        padding: 30px;
+        margin-top: 30px;
+        box-shadow: 0 7px 20px rgba(30,27,75,.05);
+    }
+
+        .nexus-about h2 {
+            color: #1E1B4B;
+            font-weight: 800;
+            margin-top: 0;
+        }
+
+        .nexus-about p {
+            color: #57534E;
+            line-height: 1.8;
+        }
+
+    .nexus-cta {
+        background: #FCE8DF;
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+        .nexus-cta h3 {
+            color: #1E1B4B;
+            font-weight: 800;
+            margin-top: 0;
+        }
+
+        .nexus-cta p {
+            color: #78716C;
+        }
+
+    .nexus-btn {
+        display: inline-block;
+        background: #1E1B4B;
+        color: white !important;
+        text-decoration: none !important;
+        padding: 12px 24px;
+        border-radius: 9px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+        .nexus-btn:hover {
+            background: #4338CA;
+        }
+
+    .nexus-footer {
+        text-align: center;
+        color: #A8A29E;
+        font-size: 12px;
+        margin-top: 35px;
+        padding-bottom: 10px;
+    }
+
+    @@media(max-width:768px) {
+        .nexus-home {
+            padding: 15px;
+        }
+
+        .nexus-hero {
+            padding: 35px 22px;
+        }
+
+            .nexus-hero h1 {
+                font-size: 30px;
+            }
+
+            .nexus-hero p {
+                font-size: 15px;
+            }
+    }
+</style>
+
+<!-- SOBRE LA EMPRESA -->
+<div class="nexus-about">
+
+    <h2>¿Quiénes somos?</h2>
+
+    <p>
+        NEXUS TECH SOLUTIONS es una empresa tecnológica enfocada en
+        brindar soluciones de software innovadoras, eficientes y confiables.
+        Nuestro propósito es conectar la tecnología con las necesidades
+        reales de las organizaciones, facilitando sus actividades
+        mediante sistemas digitales modernos.
+    </p>
+
+    <p>
+        Trabajamos con compromiso, creatividad y responsabilidad para
+        ofrecer herramientas que permitan mejorar la administración,
+        automatizar procesos y aprovechar mejor los recursos tecnológicos.
+    </p>
+
+</div>
+
+<!-- PRODUCTO PRINCIPAL -->
+<div class="nexus-about">
+
+    <h2>
+        <span class="glyphicon glyphicon-dashboard"></span>
+        Nuestro producto: NEXUS HelpDesk
+    </h2>
+
+    <p>
+        NEXUS HelpDesk es un sistema de gestión de soporte técnico
+        diseñado para facilitar el registro, seguimiento y administración
+        de solicitudes de asistencia informática.
+    </p>
+
+    <p>
+        Permite organizar los tickets de soporte, administrar usuarios,
+        registrar comentarios, consultar el historial de actividades
+        y mantener un mejor control de las incidencias.
+    </p>
+
+    <p>
+        Su objetivo es mejorar la comunicación entre usuarios y técnicos,
+        agilizar la atención de solicitudes y ofrecer una administración
+        más organizada del servicio de soporte.
+    </p>
+
+</div>
+
+<!-- MENSAJE FINAL -->
+<div class="nexus-cta">
+
+    <h3>La tecnología impulsa el futuro</h3>
+
+    <p>
+        En NEXUS TECH SOLUTIONS transformamos necesidades en soluciones
+        digitales que generan valor.
+    </p>
+
+    <a href="@Url.Action("Index", "Home")" class="nexus-btn">
+        <span class="glyphicon glyphicon-home"></span>
+        Inicio
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+<div class="nexus-footer">
+    <strong>NEXUS TECH SOLUTIONS</strong>
+    <br />
+    Conectamos ideas, creamos soluciones.
+    <br />
+    © @DateTime.Now.Year - Todos los derechos reservados.
+</div>
+
+</div>
+

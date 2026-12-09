@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2e85dac8b68b4911b54bf4105caa6a24" Name="Diagram1">
+        <EntityTypeShape EntityType="HelpDeskDBModel.Categoria" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HelpDeskDBModel.Comentario" Width="1.5" PointX="5.25" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HelpDeskDBModel.HistorialTicket" Width="1.5" PointX="8.25" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HelpDeskDBModel.Role" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HelpDeskDBModel.Ticket" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HelpDeskDBModel.Usuario" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Tickets_Categorias" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Comentarios_Tickets" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Comentarios_Usuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Historial_Tickets" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Historial_Usuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Usuarios_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Tickets_Solicitante" ManuallyRouted="false" />
+        <AssociationConnector Association="HelpDeskDBModel.FK_Tickets_Tecnico" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

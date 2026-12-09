@@ -1,0 +1,290 @@
+﻿
+@model HelpDeskSoporteTecnico.Comentario
+
+@{ ViewBag.Title = "Eliminar Comentario";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .com-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .com-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+    .com-subtitle {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .com-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .com-header p {
+        color: #6B7280;
+        font-size: 14px;
+    }
+
+    .com-btn-back, .com-btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: #1E1B4B !important;
+        border: 1px solid #DDD8CE;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .com-card {
+        max-width: 800px;
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+    }
+
+        .com-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+        }
+
+    .com-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+    }
+
+    .com-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #FEF3C7;
+        border: 1px solid #FDE68A;
+        color: #92400E;
+        font-size: 17px;
+    }
+
+    .com-card-header h3 {
+        color: #1E1B4B;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .com-card-header span {
+        color: #71717A;
+        font-size: 12px;
+    }
+
+    .com-body {
+        padding: 28px 26px;
+    }
+
+    .com-detail {
+        margin-bottom: 19px;
+    }
+
+    .com-label {
+        display: block;
+        color: #1E1B4B;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .com-value {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        background: #FAF9F6;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        color: #1E1B4B;
+        font-size: 14px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    .com-warning {
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        color: #BE123C;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 22px;
+        font-size: 13px;
+    }
+
+    .com-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        margin-top: 25px;
+        border-top: 1px solid #EFECE6;
+    }
+
+    .com-btn-delete {
+        background: #B4532A;
+        color: #FFFFFF;
+        padding: 11px 22px;
+        border: 1px solid #B4532A;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .com-btn-delete:hover {
+            background: #923D20;
+            border-color: #923D20;
+            color: #FFFFFF;
+        }
+
+    .com-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .com-container {
+            padding: 18px 12px;
+        }
+
+        .com-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .com-body {
+            padding: 20px 18px;
+        }
+
+        .com-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="com-container">
+
+    <div class="com-header">
+        <div>
+            <span class="com-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+            <h2>Eliminar Comentario</h2>
+            <p>Confirma si deseas eliminar el comentario seleccionado.</p>
+        </div>
+
+        @Html.ActionLink("← Volver al listado", "Index", null,
+                 new { @class = "com-btn-back" })
+    </div>
+
+    <div class="com-card">
+
+        <div class="com-card-header">
+            <div class="com-icon">
+                <span class="glyphicon glyphicon-trash"></span>
+            </div>
+            <div>
+                <h3>Eliminar comentario</h3>
+                <span>Información del registro seleccionado</span>
+            </div>
+        </div>
+
+        <div class="com-body">
+
+            <div class="com-warning">
+                <strong>¡Atención!</strong>
+                Esta acción eliminará el comentario permanentemente.
+                ¿Está seguro de continuar?
+            </div>
+
+            <div class="com-detail">
+                <span class="com-label">ID del comentario</span>
+                <span class="com-value">@Model.ComentarioId</span>
+            </div>
+
+            <div class="com-detail">
+                <span class="com-label">Ticket relacionado</span>
+                <span class="com-value">@Model.TicketId</span>
+            </div>
+
+            <div class="com-detail">
+                <span class="com-label">Usuario</span>
+                <span class="com-value">@Model.UsuarioId</span>
+            </div>
+
+            <div class="com-detail">
+                <span class="com-label">Contenido del comentario</span>
+                <span class="com-value">@Model.Contenido</span>
+            </div>
+
+            <div class="com-detail">
+                <span class="com-label">Fecha de creación</span>
+                <span class="com-value">@Model.FechaCreacion</span>
+            </div>
+
+            <div class="com-actions">
+
+                @using (Html.BeginForm("Delete", "Comentarios", FormMethod.Post))
+                {
+    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.ComentarioId)
+
+                                    <button type="submit" class="com-btn-delete">
+                                        <span class="glyphicon glyphicon-trash"></span>
+                                        Eliminar Comentario
+                                    </button>}
+
+                @Html.ActionLink("Cancelar", "Index", null,
+                         new { @class = "com-btn-cancel" })
+
+            </div>
+
+        </div>
+
+        <div class="com-footer">
+            <span>HELPDESK · GESTIÓN DE COMENTARIOS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,828 @@
+﻿@model IEnumerable<HelpDeskSoporteTecnico.Role>
+
+@{
+    ViewBag.Title = "Gestión de Roles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var totalRoles = Model == null ? 0 : Model.Count();
+}
+
+<style>
+    /* =====================================
+       HELPDESK - GESTIÓN DE ROLES
+       Paleta: Índigo Profundo, Piedra Cálida y Cobre Editorial
+    ===================================== */
+
+    .roles-container {
+        padding: 32px;
+        background: linear-gradient(180deg, #F6F5F1 0%, #EFECE6 100%);
+        min-height: calc(100vh - 70px);
+        color: #27272A;
+    }
+
+    /* ENCABEZADO */
+
+    .roles-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 20px;
+    }
+
+    .roles-subtitle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .roles-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        margin: 0 0 8px;
+    }
+
+    .roles-header p {
+        color: #6B7280;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* BOTÓN NUEVO ROL */
+
+    .btn-new-role {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #1E1B4B;
+        color: #FFFFFF !important;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #1E1B4B;
+        transition: all .25s ease;
+        box-shadow: 0 6px 16px rgba(30, 27, 75, 0.16);
+    }
+
+        .btn-new-role:hover {
+            background: #B4532A;
+            border-color: #B4532A;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(180, 83, 42, 0.28);
+        }
+
+        .btn-new-role:active {
+            transform: scale(.97);
+        }
+
+    /* TARJETA PRINCIPAL */
+
+    .roles-card {
+        position: relative;
+        background: #FFFFFF;
+        border-radius: 16px;
+        border: 1px solid #E6E2DA;
+        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
+        overflow: hidden;
+    }
+
+        /* Línea superior distintiva */
+        .roles-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #1E1B4B 0%, #4338CA 55%, #C25934 100%);
+        }
+
+    /* ENCABEZADO DE TARJETA */
+
+    .roles-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+    }
+
+        .roles-card-header h3 {
+            color: #1E1B4B;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+        .roles-card-header span {
+            color: #71717A;
+            font-size: 12px;
+        }
+
+    .roles-counter {
+        background: #EEF2FF;
+        color: #3730A3;
+        border: 1px solid #E0E7FF;
+        padding: 8px 15px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+        .roles-counter .glyphicon {
+            color: #B4532A;
+            margin-right: 6px;
+        }
+
+    /* TABLA */
+
+    .roles-table {
+        width: 100%;
+        margin-bottom: 0;
+        border-collapse: collapse;
+    }
+
+        .roles-table thead {
+            background: #FAF9F6;
+        }
+
+            .roles-table thead th {
+                color: #71717A;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: .8px;
+                padding: 15px 22px;
+                border-bottom: 1px solid #ECE8E0;
+                border-top: none;
+            }
+
+        .roles-table tbody td {
+            padding: 17px 22px;
+            vertical-align: middle;
+            border-top: 1px solid #F3F0EA;
+            color: #27272A;
+            font-size: 13px;
+        }
+
+        .roles-table tbody tr {
+            transition: background .2s ease;
+        }
+
+            .roles-table tbody tr:hover {
+                background: #FCFBF8;
+            }
+
+    /* ID DEL ROL */
+
+    .role-id {
+        display: inline-block;
+        background: #F4F2ED;
+        color: #4B5563;
+        border: 1px solid #E5E1D8;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* NOMBRE DEL ROL */
+
+    .role-name {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .role-name strong {
+            color: #1E1B4B;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+    .role-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #FDF1EC;
+        border: 1px solid #F8DFD4;
+        color: #B4532A;
+        font-size: 15px;
+    }
+
+    /* BOTONES DE ACCIONES */
+
+    .role-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .btn-role {
+        display: inline-block;
+        padding: 8px 13px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none !important;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+
+        .btn-role:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-role:active {
+            transform: scale(.95);
+        }
+
+    /* BOTÓN DETALLES (Pizarra / Índigo suave) */
+
+    .btn-details {
+        background: #EEF2FF;
+        color: #3730A3 !important;
+        border-color: #C7D2FE;
+    }
+
+        .btn-details:hover {
+            background: #3730A3;
+            color: #FFFFFF !important;
+            border-color: #3730A3;
+        }
+
+    /* BOTÓN EDITAR (Ámbar / Cobre cálido) */
+
+    .btn-edit {
+        background: #FEF3C7;
+        color: #92400E !important;
+        border-color: #FDE68A;
+    }
+
+        .btn-edit:hover {
+            background: #B4532A;
+            color: #FFFFFF !important;
+            border-color: #B4532A;
+        }
+
+    /* BOTÓN ELIMINAR (Carmesí sobrio) */
+
+    .btn-delete {
+        background: #FFF1F2;
+        color: #BE123C !important;
+        border-color: #FECDD3;
+    }
+
+        .btn-delete:hover {
+            background: #BE123C;
+            color: #FFFFFF !important;
+            border-color: #BE123C;
+        }
+
+    /* CUANDO NO HAY REGISTROS */
+
+    .empty-roles {
+        text-align: center;
+        padding: 55px 20px !important;
+        color: #71717A !important;
+    }
+
+        .empty-roles > .glyphicon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #FDF1EC;
+            color: #B4532A;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .empty-roles h4 {
+            color: #1E1B4B;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-roles p {
+            color: #71717A;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+    /* PIE DE TABLA */
+
+    .roles-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 26px;
+        border-top: 1px solid #EFECE6;
+        background: #FAF9F6;
+    }
+
+        .roles-footer span {
+            color: #8A8A93;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+    /* =====================================
+       MODAL PERSONALIZADO DE ELIMINACIÓN
+    ===================================== */
+
+    .hd-modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgba(30, 27, 75, 0.45);
+        backdrop-filter: blur(3px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+        .hd-modal-backdrop.is-open {
+            display: flex;
+            animation: hdFadeIn 0.18s ease-out;
+        }
+
+    .hd-modal-card {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        background: #FFFFFF;
+        border-radius: 16px;
+        border: 1px solid #E6E2DA;
+        box-shadow: 0 20px 45px rgba(30, 27, 75, 0.22);
+        overflow: hidden;
+    }
+
+        .hd-modal-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #1E1B4B 0%, #B4532A 55%, #BE123C 100%);
+        }
+
+    .hd-modal-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 24px 14px;
+    }
+
+    .hd-modal-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        color: #BE123C;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .hd-modal-tag {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        margin-bottom: 4px;
+    }
+
+    .hd-modal-header h3 {
+        margin: 0;
+        color: #1E1B4B;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .hd-modal-body {
+        padding: 6px 24px 20px;
+    }
+
+    .hd-modal-text {
+        margin: 0 0 14px;
+        color: #27272A;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .hd-modal-highlight {
+        color: #1E1B4B;
+        font-weight: 700;
+    }
+
+    .hd-modal-id {
+        color: #71717A;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .hd-modal-notice {
+        background: #FAF9F6;
+        border: 1px solid #ECE8E0;
+        border-left: 3px solid #B4532A;
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #6B7280;
+        font-size: 12px;
+    }
+
+    .hd-modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 14px 24px 20px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+    }
+
+    .hd-btn-cancel {
+        padding: 9px 16px;
+        border-radius: 8px;
+        border: 1px solid #DCD6CA;
+        background: #FFFFFF;
+        color: #4B5563;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .hd-btn-cancel:hover {
+            background: #F4F2ED;
+            color: #1E1B4B;
+        }
+
+    .hd-btn-confirm {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        border-radius: 8px;
+        border: 1px solid #BE123C;
+        background: #BE123C;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(190, 18, 60, 0.2);
+        transition: all 0.2s ease;
+    }
+
+        .hd-btn-confirm:hover {
+            background: #9F1239;
+            border-color: #9F1239;
+            transform: translateY(-1px);
+        }
+
+    @@keyframes hdFadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.97);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* RESPONSIVE PARA TABLET */
+
+    @@media (max-width: 768px) {
+
+        .roles-container {
+            padding: 18px 12px;
+        }
+
+        .roles-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .roles-header h2 {
+                font-size: 24px;
+            }
+
+        .roles-card-header {
+            padding: 18px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .roles-table thead th,
+        .roles-table tbody td {
+            padding: 12px;
+        }
+
+        .role-actions {
+            justify-content: flex-start;
+        }
+
+        .roles-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+
+    /* RESPONSIVE PARA CELULARES */
+
+    @@media (max-width: 480px) {
+
+        .btn-role {
+            padding: 7px 9px;
+            font-size: 10px;
+        }
+
+        .roles-table {
+            min-width: 550px;
+        }
+    }
+</style>
+
+<div class="roles-container">
+
+    <!-- ENCABEZADO -->
+    <div class="roles-header">
+
+        <div>
+            <span class="roles-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+
+            <h2>Gestión de Roles</h2>
+
+            <p>
+                Administra los roles y permisos de los usuarios de HelpDesk.
+            </p>
+        </div>
+
+        <div>
+            @Html.ActionLink(
+                "＋ Nuevo Rol",
+                "Create",
+                null,
+                new { @class = "btn-new-role" }
+            )
+        </div>
+
+    </div>
+
+    <!-- TARJETA PRINCIPAL -->
+    <div class="roles-card">
+
+        <!-- ENCABEZADO DE LA TARJETA -->
+        <div class="roles-card-header">
+
+            <div>
+                <h3>Lista de roles</h3>
+                <span>Roles registrados en el sistema</span>
+            </div>
+
+            <div class="roles-counter">
+                <span class="glyphicon glyphicon-user"></span>
+                @totalRoles @(totalRoles == 1 ? "rol" : "roles")
+            </div>
+
+        </div>
+
+        <!-- TABLA DE ROLES -->
+        <div class="table-responsive">
+
+            <table class="table roles-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre del rol</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <!-- ID -->
+                                <td>
+                                    <span class="role-id">
+                                        #@item.RolId
+                                    </span>
+                                </td>
+
+                                <!-- NOMBRE -->
+                                <td>
+
+                                    <div class="role-name">
+
+                                        <div class="role-icon">
+                                            <span class="glyphicon glyphicon-lock"></span>
+                                        </div>
+
+                                        <strong>
+                                            @item.NombreRol
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- ACCIONES -->
+                                <td class="text-center">
+
+                                    <div class="role-actions">
+
+                                        @Html.ActionLink(
+                                            "Detalles",
+                                            "Details",
+                                            new { id = item.RolId },
+                                            new
+                                            {
+                                                @class = "btn-role btn-details",
+                                                title = "Ver detalles"
+                                            }
+                                        )
+
+                                        @Html.ActionLink(
+                                            "Editar",
+                                            "Edit",
+                                            new { id = item.RolId },
+                                            new
+                                            {
+                                                @class = "btn-role btn-edit",
+                                                title = "Editar rol"
+                                            }
+                                        )
+
+                                        <button type="button"
+                                                class="btn-role btn-delete"
+                                                title="Eliminar rol"
+                                                onclick="abrirModalEliminarRol(@item.RolId, '@Html.Raw(HttpUtility.JavaScriptStringEncode(item.NombreRol))')">
+                                            Eliminar
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="3" class="empty-roles">
+
+                                <span class="glyphicon glyphicon-folder-open"></span>
+
+                                <h4>No hay roles registrados</h4>
+
+                                <p>
+                                    Comienza agregando un nuevo rol al sistema.
+                                </p>
+
+                                @Html.ActionLink(
+                                    "Crear primer rol",
+                                    "Create",
+                                    null,
+                                    new { @class = "btn-new-role" }
+                                )
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PIE DE TABLA -->
+        <div class="roles-footer">
+
+            <span>
+                HELPDESK · GESTIÓN DE USUARIOS Y PERMISOS
+            </span>
+
+            <span>
+                Sistema de soporte técnico
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL DE CONFIRMACIÓN ESTILO HELPDESK -->
+<div id="deleteRoleModal" class="hd-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="hd-modal-card">
+        <div class="hd-modal-header">
+            <div class="hd-modal-icon">
+                <span class="glyphicon glyphicon-trash"></span>
+            </div>
+            <div>
+                <span class="hd-modal-tag">CONFIRMACIÓN REQUERIDA</span>
+                <h3>Eliminar rol</h3>
+            </div>
+        </div>
+
+        <div class="hd-modal-body">
+            <p class="hd-modal-text">
+                ¿Estás seguro de que deseas eliminar el rol
+                <strong id="deleteRoleName" class="hd-modal-highlight"></strong>
+                <span id="deleteRoleId" class="hd-modal-id"></span>?
+            </p>
+            <div class="hd-modal-notice">
+                Esta acción eliminará el registro de forma permanente y no se podrá deshacer.
+            </div>
+        </div>
+
+        @using (Html.BeginForm("Delete", "Roles", FormMethod.Post, new { id = "deleteRoleForm" }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="deleteRoleIdInput" name="id" value="" />
+
+            <div class="hd-modal-footer">
+                <button type="button" class="hd-btn-cancel" onclick="cerrarModalEliminarRol()">
+                    Cancelar
+                </button>
+                <button type="submit" class="hd-btn-confirm">
+                    <span class="glyphicon glyphicon-trash"></span>
+                    Sí, eliminar
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function abrirModalEliminarRol(id, nombre) {
+        document.getElementById("deleteRoleIdInput").value = id;
+        document.getElementById("deleteRoleName").textContent = nombre;
+        document.getElementById("deleteRoleId").textContent = "(#" + id + ")";
+
+        var modal = document.getElementById("deleteRoleModal");
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function cerrarModalEliminarRol() {
+        var modal = document.getElementById("deleteRoleModal");
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("deleteRoleModal").addEventListener("click", function (e) {
+        if (e.target === this) {
+            cerrarModalEliminarRol();
+        }
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            cerrarModalEliminarRol();
+        }
+    });
+</script>

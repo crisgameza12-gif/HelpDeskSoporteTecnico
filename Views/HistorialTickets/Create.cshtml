@@ -1,0 +1,338 @@
+﻿
+@model HelpDeskSoporteTecnico.HistorialTicket
+
+@{
+    ViewBag.Title = "Crear Historial";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .his-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .his-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+    .his-subtitle {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .his-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .his-header p {
+        color: #6B7280;
+        font-size: 14px;
+    }
+
+    .his-btn-back, .his-btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: #1E1B4B !important;
+        border: 1px solid #DDD8CE;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .his-card {
+        max-width: 800px;
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+    }
+
+    .his-card::before {
+        content: "";
+        display: block;
+        height: 4px;
+        background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+    }
+
+    .his-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+    }
+
+    .his-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #FEF3C7;
+        border: 1px solid #FDE68A;
+        color: #92400E;
+        font-size: 17px;
+    }
+
+    .his-card-header h3 {
+        color: #1E1B4B;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .his-card-header span {
+        color: #71717A;
+        font-size: 12px;
+    }
+
+    .his-body {
+        padding: 28px 26px;
+    }
+
+    .his-label {
+        display: block;
+        color: #1E1B4B;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .his-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        background: #FAF9F6;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        color: #1E1B4B;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .his-input:focus {
+        outline: none;
+        background: #FFFFFF;
+        border-color: #4338CA;
+        box-shadow: 0 0 0 3px rgba(67,56,202,.14);
+    }
+
+    textarea.his-input {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .his-field {
+        margin-bottom: 20px;
+    }
+
+    .his-error {
+        display: block;
+        color: #BE123C;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .his-validation {
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        color: #BE123C;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+    }
+
+    .his-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        margin-top: 25px;
+        border-top: 1px solid #EFECE6;
+    }
+
+    .his-btn-save {
+        background: #1E1B4B;
+        color: #FFFFFF;
+        padding: 11px 22px;
+        border: 1px solid #1E1B4B;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .his-btn-save:hover {
+        background: #B4532A;
+        border-color: #B4532A;
+        color: #FFFFFF;
+    }
+
+    .his-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .his-container { padding: 18px 12px; }
+        .his-header { flex-direction: column; align-items: flex-start; }
+        .his-body { padding: 20px 18px; }
+        .his-footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+</style>
+
+<div class="his-container">
+
+    <div class="his-header">
+        <div>
+            <span class="his-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+            <h2>Crear Historial de Ticket</h2>
+            <p>Registra las acciones y movimientos realizados en los tickets de soporte técnico.</p>
+        </div>
+
+        @Html.ActionLink("← Volver al listado", "Index", null,
+            new { @class = "his-btn-back" })
+    </div>
+
+    <div class="his-card">
+
+        <div class="his-card-header">
+            <div class="his-icon">
+                <span class="glyphicon glyphicon-time"></span>
+            </div>
+            <div>
+                <h3>Nuevo registro de historial</h3>
+                <span>Complete la información correspondiente</span>
+            </div>
+        </div>
+
+        <div class="his-body">
+
+            @using (Html.BeginForm("Create", "HistorialTickets", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "Revisa la información ingresada:",
+                    new { @class = "his-validation" })
+
+                <div class="his-field">
+                    @Html.LabelFor(m => m.TicketId, "Ticket relacionado",
+                        new { @class = "his-label" })
+
+                    @Html.DropDownList("TicketId", null,
+                        "-- Seleccione un ticket --",
+                        new { @class = "his-input" })
+
+                    @Html.ValidationMessageFor(m => m.TicketId, "",
+                        new { @class = "his-error" })
+                </div>
+
+                <div class="his-field">
+                    @Html.LabelFor(m => m.UsuarioId, "Usuario responsable",
+                        new { @class = "his-label" })
+
+                    @Html.DropDownList("UsuarioId", null,
+                        "-- Seleccione un usuario --",
+                        new { @class = "his-input" })
+
+                    @Html.ValidationMessageFor(m => m.UsuarioId, "",
+                        new { @class = "his-error" })
+                </div>
+
+                <div class="his-field">
+                    @Html.LabelFor(m => m.Accion, "Acción realizada",
+                        new { @class = "his-label" })
+
+                    @Html.EditorFor(m => m.Accion, new {
+                        htmlAttributes = new {
+                            @class = "his-input",
+                            placeholder = "Ejemplo: Actualización de ticket"
+                        }
+                    })
+
+                    @Html.ValidationMessageFor(m => m.Accion, "",
+                        new { @class = "his-error" })
+                </div>
+
+                <div class="his-field">
+                    @Html.LabelFor(m => m.Detalle, "Detalle de la acción",
+                        new { @class = "his-label" })
+
+                    @Html.TextAreaFor(m => m.Detalle, new {
+                        @class = "his-input",
+                        rows = "4",
+                        placeholder = "Describa los detalles de la acción realizada..."
+                    })
+
+                    @Html.ValidationMessageFor(m => m.Detalle, "",
+                        new { @class = "his-error" })
+                </div>
+
+                <div class="his-field">
+                    @Html.LabelFor(m => m.FechaRegistro, "Fecha de registro",
+                            new { @class = "his-label" })
+
+                    @Html.TextBoxFor(m => m.FechaRegistro, "{0:yyyy-MM-dd}", new
+                    {
+                        @class = "his-input",
+                        type = "date"
+                    })
+
+                    @Html.ValidationMessageFor(m => m.FechaRegistro, "",
+                            new { @class = "his-error" })
+                </div>
+
+                <div class="his-actions">
+
+                    <button type="submit" class="his-btn-save">
+                        <span class="glyphicon glyphicon-floppy-disk"></span>
+                        Guardar Historial
+                    </button>
+
+                    @Html.ActionLink("Cancelar", "Index", null,
+                        new { @class = "his-btn-cancel" })
+
+                </div>
+            }
+
+        </div>
+
+        <div class="his-footer">
+            <span>HELPDESK · HISTORIAL DE TICKETS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

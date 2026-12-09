@@ -1,0 +1,385 @@
+﻿
+@model HelpDeskSoporteTecnico.Ticket
+
+@{ ViewBag.Title = "Detalles del Ticket";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .ticket-details-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+        .details-header h2 {
+            color: #1E1B4B;
+            font-size: 29px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .details-header p {
+            color: #71717A;
+            font-size: 14px;
+        }
+
+    .details-subtitle {
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+    }
+
+    .details-card {
+        max-width: 900px;
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+    }
+
+        .details-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+        }
+
+    .details-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+        gap: 12px;
+    }
+
+        .details-card-header h3 {
+            color: #1E1B4B;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+        .details-card-header span {
+            color: #71717A;
+            font-size: 12px;
+        }
+
+    .details-id {
+        background: #F4F2ED;
+        color: #1E1B4B;
+        border: 1px solid #E5E1D8;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .details-body {
+        padding: 28px 26px;
+    }
+
+    .details-section-title {
+        color: #1E1B4B;
+        font-size: 14px;
+        font-weight: 700;
+        border-bottom: 1px solid #EFECE6;
+        padding-bottom: 10px;
+        margin: 5px 0 20px;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 16px 20px;
+    }
+
+    .details-field {
+        background: #FAF9F6;
+        border: 1px solid #E5E1D8;
+        border-radius: 9px;
+        padding: 13px 15px;
+        min-width: 0;
+    }
+
+    .details-full {
+        grid-column: 1/-1;
+    }
+
+    .details-label {
+        display: block;
+        color: #71717A;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 7px;
+        text-transform: uppercase;
+    }
+
+    .details-value {
+        color: #1E1B4B;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .details-status {
+        display: inline-block;
+        background: #EEF2FF;
+        color: #3730A3;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .details-priority {
+        display: inline-block;
+        background: #FEF3C7;
+        color: #92400E;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .details-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 22px;
+        margin-top: 25px;
+        border-top: 1px solid #EFECE6;
+    }
+
+    .details-btn-edit {
+        background: #1E1B4B;
+        color: #FFFFFF !important;
+        border: 1px solid #1E1B4B;
+        padding: 11px 20px;
+        border-radius: 9px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .details-btn-edit:hover {
+            background: #B4532A;
+            border-color: #B4532A;
+        }
+
+    .details-btn-back {
+        background: #F4F2ED;
+        color: #4B5563 !important;
+        border: 1px solid #E5E1D8;
+        padding: 11px 20px;
+        border-radius: 9px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .details-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .ticket-details-container {
+            padding: 18px 12px;
+        }
+
+        .details-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .details-full {
+            grid-column: auto;
+        }
+
+        .details-body {
+            padding: 20px 18px;
+        }
+
+        .details-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="ticket-details-container">
+
+    <div class="details-header">
+        <div>
+            <span class="details-subtitle">CONSULTA DE INFORMACIÓN</span>
+            <h2>Detalles del Ticket</h2>
+            <p>Consulta toda la información de la solicitud de soporte.</p>
+        </div>
+
+        @Html.ActionLink("← Volver al listado", "Index", null,
+                 new { @class = "details-btn-back" })
+    </div>
+
+    <div class="details-card">
+
+        <div class="details-card-header">
+            <div>
+                <h3>
+                    <span class="glyphicon glyphicon-file"></span>
+                    Información de la solicitud
+                </h3>
+                <span>Información registrada en el sistema HelpDesk</span>
+            </div>
+
+            <span class="details-id">TICKET #@Model.TicketId</span>
+        </div>
+
+        <div class="details-body">
+
+            <h4 class="details-section-title">Información general</h4>
+
+            <div class="details-grid">
+
+                <div class="details-field details-full">
+                    <span class="details-label">Título</span>
+                    <div class="details-value">@Model.Titulo</div>
+                </div>
+
+                <div class="details-field details-full">
+                    <span class="details-label">Descripción</span>
+                    <div class="details-value">
+                        @Model.Descripcion
+                    </div>
+                </div>
+
+                <div class="details-field">
+                    <span class="details-label">Categoría ID</span>
+                    <div class="details-value">@Model.CategoriaId</div>
+                </div>
+
+                <div class="details-field">
+                    <span class="details-label">Prioridad</span>
+                    <div class="details-value">
+                        <span class="details-priority">@Model.Prioridad</span>
+                    </div>
+                </div>
+
+                <div class="details-field">
+                    <span class="details-label">Estado</span>
+                    <div class="details-value">
+                        <span class="details-status">@Model.Estado</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <h4 class="details-section-title" style="margin-top:28px;">
+                Asignación y seguimiento
+            </h4>
+
+            <div class="details-grid">
+
+                <div class="details-field">
+                    <span class="details-label">Solicitante ID</span>
+                    <div class="details-value">@Model.SolicitanteId</div>
+                </div>
+
+                <div class="details-field">
+                    <span class="details-label">Técnico asignado ID</span>
+                    <div class="details-value">
+                        @(Model.TecnicoAsignadoId.HasValue
+                            ? Model.TecnicoAsignadoId.ToString()
+                            : "Sin asignar")
+                    </div>
+                </div>
+
+                <div class="details-field details-full">
+                    <span class="details-label">Resolución</span>
+                    <div class="details-value">
+                        @(String.IsNullOrWhiteSpace(Model.Resolucion)
+                            ? "Pendiente de resolución"
+                            : Model.Resolucion)
+                    </div>
+                </div>
+
+            </div>
+
+            <h4 class="details-section-title" style="margin-top:28px;">
+                Fechas del ticket
+            </h4>
+
+            <div class="details-grid">
+
+                <div class="details-field">
+                    <span class="details-label">Fecha de creación</span>
+                    <div class="details-value">
+                        @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+
+                <div class="details-field">
+                    <span class="details-label">Fecha de actualización</span>
+                    <div class="details-value">
+                        @(Model.FechaActualizacion.HasValue
+                            ? Model.FechaActualizacion.Value.ToString("dd/MM/yyyy HH:mm")
+                            : "Sin actualizar")
+                    </div>
+                </div>
+
+                <div class="details-field">
+                    <span class="details-label">Fecha de cierre</span>
+                    <div class="details-value">
+                        @(Model.FechaCierre.HasValue
+                            ? Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")
+                            : "Pendiente")
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="details-actions">
+
+                @Html.ActionLink("Editar Ticket", "Edit",
+                         new { id = Model.TicketId },
+                         new { @class = "details-btn-edit" })
+
+                @Html.ActionLink("Volver al listado", "Index", null,
+                         new { @class = "details-btn-back" })
+
+            </div>
+
+        </div>
+
+        <div class="details-footer">
+            <span>HELPDESK · GESTIÓN DE TICKETS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+</div>

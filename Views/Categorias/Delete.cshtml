@@ -1,0 +1,234 @@
+﻿
+@model HelpDeskSoporteTecnico.Categoria
+
+@{ ViewBag.Title = "Eliminar Categoría";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .cat-delete-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .cat-delete-card {
+        max-width: 760px;
+        margin: 25px auto;
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.06);
+    }
+
+        .cat-delete-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+        }
+
+    .cat-delete-header {
+        padding: 25px;
+        text-align: center;
+        border-bottom: 1px solid #EFECE6;
+    }
+
+    .cat-delete-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        color: #BE123C;
+        font-size: 26px;
+    }
+
+    .cat-delete-header h2 {
+        color: #1E1B4B;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .cat-delete-header p {
+        color: #71717A;
+        font-size: 14px;
+    }
+
+    .cat-delete-body {
+        padding: 26px;
+    }
+
+    .cat-warning {
+        background: #FFF7ED;
+        border: 1px solid #FED7AA;
+        color: #9A3412;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 22px;
+        font-size: 13px;
+    }
+
+    .cat-delete-field {
+        background: #FAF9F6;
+        border: 1px solid #E5E1D8;
+        padding: 14px;
+        border-radius: 9px;
+        margin-bottom: 15px;
+    }
+
+    .cat-delete-label {
+        display: block;
+        color: #71717A;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .cat-delete-value {
+        color: #1E1B4B;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .cat-delete-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #EFECE6;
+        flex-wrap: wrap;
+    }
+
+    .cat-btn-delete {
+        background: #BE123C;
+        color: #FFFFFF;
+        padding: 11px 21px;
+        border: 1px solid #BE123C;
+        border-radius: 9px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .cat-btn-delete:hover {
+            background: #9F1239;
+            color: #FFFFFF;
+        }
+
+    .cat-btn-cancel {
+        display: inline-flex;
+        padding: 11px 18px;
+        background: #F4F2ED;
+        color: #4B5563 !important;
+        border: 1px solid #E5E1D8;
+        border-radius: 9px;
+        text-decoration: none !important;
+        font-weight: 600;
+    }
+
+    .cat-delete-footer {
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        display: flex;
+        justify-content: space-between;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .cat-delete-container {
+            padding: 18px 12px;
+        }
+
+        .cat-delete-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="cat-delete-container">
+
+    <div class="cat-delete-card">
+
+        <div class="cat-delete-header">
+            <div class="cat-delete-icon">
+                <span class="glyphicon glyphicon-trash"></span>
+            </div>
+
+            <h2>Eliminar Categoría</h2>
+            <p>Confirma si deseas eliminar esta categoría del sistema.</p>
+        </div>
+
+        <div class="cat-delete-body">
+
+            <div class="cat-warning">
+                <span class="glyphicon glyphicon-warning-sign"></span>
+                <strong> Atención:</strong>
+                Esta acción puede afectar los tickets relacionados
+                con esta categoría.
+            </div>
+
+            <div class="cat-delete-field">
+                <span class="cat-delete-label">Identificador</span>
+                <div class="cat-delete-value">#@Model.CategoriaId</div>
+            </div>
+
+            <div class="cat-delete-field">
+                <span class="cat-delete-label">Nombre de la categoría</span>
+                <div class="cat-delete-value">@Model.NombreCategoria</div>
+            </div>
+
+            <div class="cat-delete-field">
+                <span class="cat-delete-label">Descripción</span>
+                <div class="cat-delete-value">
+                    @(String.IsNullOrWhiteSpace(Model.Descripcion)
+                        ? "Sin descripción"
+                        : Model.Descripcion)
+                </div>
+            </div>
+
+            <div class="cat-delete-field">
+                <span class="cat-delete-label">Estado</span>
+                <div class="cat-delete-value">
+                    @(Model.Activa ? "Activa" : "Inactiva")
+                </div>
+            </div>
+
+            @using (Html.BeginForm("Delete", "Categorias",
+                new { id = Model.CategoriaId }, FormMethod.Post))
+            {
+@Html.AntiForgeryToken()
+
+                <div class="cat-delete-actions">
+
+                    <button type="submit" class="cat-btn-delete"
+                            onclick="return confirm('¿Está seguro de eliminar esta categoría?');">
+                        <span class="glyphicon glyphicon-trash"></span>
+                        Confirmar eliminación
+                    </button>
+
+                    @Html.ActionLink("Cancelar", "Index", null,
+                             new { @class = "cat-btn-cancel" })
+
+                </div>            }
+
+        </div>
+
+        <div class="cat-delete-footer">
+            <span>HELPDESK · GESTIÓN DE CATEGORÍAS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+</div>
+</div>

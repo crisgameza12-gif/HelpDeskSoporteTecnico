@@ -1,0 +1,368 @@
+﻿
+@model HelpDeskSoporteTecnico.Ticket
+
+@{
+    ViewBag.Title = "Editar Ticket";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ticket-form-container {
+        padding: 32px;
+        background: linear-gradient(180deg,#F6F5F1 0%,#EFECE6 100%);
+        min-height: calc(100vh - 70px);
+        color: #27272A;
+    }
+
+    .ticket-form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 20px;
+    }
+
+    .ticket-subtitle {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .ticket-form-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .ticket-form-header p {
+        color: #6B7280;
+        font-size: 14px;
+    }
+
+    .ticket-btn-back, .ticket-btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: #1E1B4B !important;
+        border: 1px solid #DDD8CE;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .ticket-card {
+        max-width: 900px;
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+        overflow: hidden;
+    }
+
+    .ticket-card::before {
+        content: "";
+        display: block;
+        height: 4px;
+        background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+    }
+
+    .ticket-card-header {
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .ticket-card-header h3 {
+        color: #1E1B4B;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 5px;
+    }
+
+    .ticket-card-header span {
+        color: #71717A;
+        font-size: 12px;
+    }
+
+    .ticket-id {
+        background: #F4F2ED;
+        color: #1E1B4B;
+        border: 1px solid #E5E1D8;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .ticket-body {
+        padding: 28px 26px;
+    }
+
+    .ticket-section-title {
+        color: #1E1B4B;
+        font-size: 14px;
+        font-weight: 700;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #EFECE6;
+        margin: 5px 0 20px;
+    }
+
+    .ticket-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 18px 20px;
+    }
+
+    .ticket-full {
+        grid-column: 1/-1;
+    }
+
+    .ticket-label {
+        display: block;
+        color: #1E1B4B;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .ticket-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        background: #FAF9F6;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        color: #1E1B4B;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .ticket-input:focus {
+        outline: none;
+        background: #FFFFFF;
+        border-color: #4338CA;
+        box-shadow: 0 0 0 3px rgba(67,56,202,.14);
+    }
+
+    textarea.ticket-input {
+        resize: vertical;
+        min-height: 95px;
+    }
+
+    .ticket-error {
+        color: #BE123C;
+        font-size: 12px;
+        display: block;
+        margin-top: 6px;
+    }
+
+    .ticket-validation {
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        color: #BE123C;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+    }
+
+    .ticket-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid #EFECE6;
+    }
+
+    .ticket-btn-save {
+        background: #1E1B4B;
+        color: #FFFFFF;
+        padding: 11px 22px;
+        border-radius: 9px;
+        border: 1px solid #1E1B4B;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .ticket-btn-save:hover {
+        background: #B4532A;
+        border-color: #B4532A;
+        color: #FFFFFF;
+    }
+
+    .ticket-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .ticket-form-container { padding: 18px 12px; }
+        .ticket-form-header { flex-direction: column; align-items: flex-start; }
+        .ticket-grid { grid-template-columns: 1fr; }
+        .ticket-full { grid-column: auto; }
+        .ticket-body { padding: 20px 18px; }
+        .ticket-footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+</style>
+
+<div class="ticket-form-container">
+
+    <div class="ticket-form-header">
+        <div>
+            <span class="ticket-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+            <h2>Editar Ticket</h2>
+            <p>Actualiza la información de la solicitud de soporte.</p>
+        </div>
+
+        @Html.ActionLink("← Volver al listado", "Index", null,
+            new { @class = "ticket-btn-back" })
+    </div>
+
+    <div class="ticket-card">
+
+        <div class="ticket-card-header">
+            <div>
+                <h3><span class="glyphicon glyphicon-pencil"></span> Modificar información del ticket</h3>
+                <span>Revisa y guarda los cambios realizados</span>
+            </div>
+
+            <span class="ticket-id">TICKET #@Model.TicketId</span>
+        </div>
+
+        <div class="ticket-body">
+
+            @using (Html.BeginForm("Edit", "Tickets", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.TicketId)
+
+                @Html.ValidationSummary(true, "Revisa la información ingresada:",
+                    new { @class = "ticket-validation" })
+
+                <h4 class="ticket-section-title">Información general</h4>
+
+                <div class="ticket-grid">
+
+                    <div class="ticket-full">
+                        @Html.LabelFor(m => m.Titulo, "Título", new { @class = "ticket-label" })
+                        @Html.TextBoxFor(m => m.Titulo, new {
+                            @class = "ticket-input",
+                            placeholder = "Título del problema"
+                        })
+                        @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "ticket-error" })
+                    </div>
+
+                    <div class="ticket-full">
+                        @Html.LabelFor(m => m.Descripcion, "Descripción", new { @class = "ticket-label" })
+                        @Html.TextAreaFor(m => m.Descripcion, new {
+                            @class = "ticket-input",
+                            rows = "4",
+                            placeholder = "Descripción del problema"
+                        })
+                        @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "ticket-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(m => m.CategoriaId, "Categoría", new { @class = "ticket-label" })
+                        @Html.DropDownList("CategoriaId", null,
+                            "-- Seleccione categoría --",
+                            new { @class = "ticket-input" })
+                        @Html.ValidationMessageFor(m => m.CategoriaId, "", new { @class = "ticket-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(m => m.Prioridad, "Prioridad", new { @class = "ticket-label" })
+                        @Html.DropDownListFor(m => m.Prioridad,
+                            new SelectList(new[] { "Baja", "Media", "Alta" }),
+                            "-- Seleccione prioridad --",
+                            new { @class = "ticket-input" })
+                        @Html.ValidationMessageFor(m => m.Prioridad, "", new { @class = "ticket-error" })
+                    </div>
+
+                </div>
+
+                <h4 class="ticket-section-title" style="margin-top:28px;">
+                    Asignación y seguimiento
+                </h4>
+
+                <div class="ticket-grid">
+
+                    <div>
+                        @Html.LabelFor(m => m.Estado, "Estado", new { @class = "ticket-label" })
+                        @Html.DropDownListFor(m => m.Estado,
+                            new SelectList(new[] { "Abierto", "En proceso", "Cerrado" }),
+                            "-- Seleccione estado --",
+                            new { @class = "ticket-input" })
+                        @Html.ValidationMessageFor(m => m.Estado, "", new { @class = "ticket-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(m => m.SolicitanteId, "Solicitante", new { @class = "ticket-label" })
+                        @Html.DropDownList("SolicitanteId", null,
+                            "-- Seleccione solicitante --",
+                            new { @class = "ticket-input" })
+                        @Html.ValidationMessageFor(m => m.SolicitanteId, "", new { @class = "ticket-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(m => m.TecnicoAsignadoId, "Técnico asignado", new { @class = "ticket-label" })
+                        @Html.DropDownList("TecnicoAsignadoId", null,
+                            "-- Seleccione técnico --",
+                            new { @class = "ticket-input" })
+                        @Html.ValidationMessageFor(m => m.TecnicoAsignadoId, "", new { @class = "ticket-error" })
+                    </div>
+
+                    <div class="ticket-full">
+                        @Html.LabelFor(m => m.Resolucion, "Resolución", new { @class = "ticket-label" })
+                        @Html.TextAreaFor(m => m.Resolucion, new {
+                            @class = "ticket-input",
+                            rows = "3",
+                            placeholder = "Describa la solución aplicada"
+                        })
+                        @Html.ValidationMessageFor(m => m.Resolucion, "", new { @class = "ticket-error" })
+                    </div>
+
+                </div>
+
+                <div class="ticket-actions">
+                    <button type="submit" class="ticket-btn-save">
+                        <span class="glyphicon glyphicon-floppy-disk"></span>
+                        Guardar Cambios
+                    </button>
+
+                    @Html.ActionLink("Cancelar", "Index", null,
+                        new { @class = "ticket-btn-cancel" })
+                </div>
+            }
+        </div>
+
+        <div class="ticket-footer">
+            <span>HELPDESK · GESTIÓN DE TICKETS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

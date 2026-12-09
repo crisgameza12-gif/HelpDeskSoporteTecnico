@@ -1,0 +1,333 @@
+﻿@model HelpDeskSoporteTecnico.Role
+
+@{
+    ViewBag.Title = "Detalles del Rol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* =====================================
+       HELPDESK - DETALLES DEL ROL
+       Paleta: Índigo Profundo, Piedra Cálida y Cobre Editorial
+    ===================================== */
+
+    .role-detail-container {
+        padding: 32px;
+        background: linear-gradient(180deg, #F6F5F1 0%, #EFECE6 100%);
+        min-height: calc(100vh - 70px);
+        color: #27272A;
+    }
+
+    .role-detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 20px;
+    }
+
+    .role-detail-subtitle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .role-detail-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        margin: 0 0 8px;
+    }
+
+    .role-detail-header p {
+        color: #6B7280;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .btn-back-list {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #FFFFFF;
+        color: #1E1B4B !important;
+        padding: 11px 18px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #DDD8CE;
+        transition: all .25s ease;
+        box-shadow: 0 4px 12px rgba(30, 27, 75, 0.05);
+    }
+
+        .btn-back-list:hover {
+            background: #EEF2FF;
+            border-color: #C7D2FE;
+            color: #3730A3 !important;
+            transform: translateY(-2px);
+        }
+
+    .role-detail-card {
+        position: relative;
+        max-width: 720px;
+        background: #FFFFFF;
+        border-radius: 16px;
+        border: 1px solid #E6E2DA;
+        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
+        overflow: hidden;
+    }
+
+        .role-detail-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #1E1B4B 0%, #4338CA 55%, #C25934 100%);
+        }
+
+    .role-detail-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+    }
+
+    .role-detail-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #EEF2FF;
+        border: 1px solid #C7D2FE;
+        color: #3730A3;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .role-detail-card-header h3 {
+        color: #1E1B4B;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .role-detail-card-header span {
+        color: #71717A;
+        font-size: 12px;
+    }
+
+    .role-detail-body {
+        padding: 26px;
+    }
+
+    .role-info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .role-info-box {
+        background: #FAF9F6;
+        border: 1px solid #ECE8E0;
+        border-radius: 12px;
+        padding: 16px 18px;
+    }
+
+    .role-info-label {
+        display: block;
+        color: #71717A;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        margin-bottom: 8px;
+    }
+
+    .role-info-value {
+        color: #1E1B4B;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .role-detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #EFECE6;
+        flex-wrap: wrap;
+    }
+
+    .btn-detail-edit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #FEF3C7;
+        color: #92400E !important;
+        border: 1px solid #FDE68A;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all .2s ease;
+    }
+
+        .btn-detail-edit:hover {
+            background: #B4532A;
+            border-color: #B4532A;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+        }
+
+    .btn-detail-back {
+        display: inline-flex;
+        align-items: center;
+        background: #1E1B4B;
+        color: #FFFFFF !important;
+        border: 1px solid #1E1B4B;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all .2s ease;
+    }
+
+        .btn-detail-back:hover {
+            background: #3730A3;
+            border-color: #3730A3;
+            color: #FFFFFF !important;
+        }
+
+    .role-detail-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 26px;
+        border-top: 1px solid #EFECE6;
+        background: #FAF9F6;
+    }
+
+        .role-detail-footer span {
+            color: #8A8A93;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+    @@media (max-width: 768px) {
+        .role-detail-container {
+            padding: 18px 12px;
+        }
+
+        .role-detail-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .role-detail-header h2 {
+                font-size: 24px;
+            }
+
+        .role-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .role-detail-card-header,
+        .role-detail-body {
+            padding: 20px 18px;
+        }
+
+        .role-detail-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="role-detail-container">
+
+    <div class="role-detail-header">
+        <div>
+            <span class="role-detail-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+            <h2>Detalles del Rol</h2>
+            <p>Consulta la información registrada del rol seleccionado.</p>
+        </div>
+
+        <div>
+            @Html.ActionLink(
+                "← Volver al listado",
+                "Index",
+                null,
+                new { @class = "btn-back-list" }
+            )
+        </div>
+    </div>
+
+    <div class="role-detail-card">
+
+        <div class="role-detail-card-header">
+            <div class="role-detail-badge">
+                <span class="glyphicon glyphicon-info-sign"></span>
+            </div>
+            <div>
+                <h3>Ficha del rol</h3>
+                <span>Datos almacenados en el sistema HelpDesk</span>
+            </div>
+        </div>
+
+        <div class="role-detail-body">
+            <div class="role-info-grid">
+                <div class="role-info-box">
+                    <span class="role-info-label">Identificador (ID)</span>
+                    <div class="role-info-value">#@Model.RolId</div>
+                </div>
+
+                <div class="role-info-box">
+                    <span class="role-info-label">@Html.DisplayNameFor(model => model.NombreRol)</span>
+                    <div class="role-info-value">@Html.DisplayFor(model => model.NombreRol)</div>
+                </div>
+            </div>
+
+            <div class="role-detail-actions">
+                @Html.ActionLink(
+                    "Editar Rol",
+                    "Edit",
+                    new { id = Model.RolId },
+                    new { @class = "btn-detail-edit" }
+                )
+
+                @Html.ActionLink(
+                    "Volver a la lista",
+                    "Index",
+                    null,
+                    new { @class = "btn-detail-back" }
+                )
+            </div>
+        </div>
+
+        <div class="role-detail-footer">
+            <span>HELPDESK · GESTIÓN DE USUARIOS Y PERMISOS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+
+</div>

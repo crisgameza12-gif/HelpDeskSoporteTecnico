@@ -1,0 +1,471 @@
+﻿@model HelpDeskSoporteTecnico.Usuario
+
+@{
+    ViewBag.Title = "Editar Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* =====================================
+       HELPDESK - EDITAR USUARIO
+       Paleta: Índigo Profundo, Piedra Cálida y Cobre Editorial
+    ===================================== */
+
+    .user-form-container {
+        padding: 32px;
+        background: linear-gradient(180deg, #F6F5F1 0%, #EFECE6 100%);
+        min-height: calc(100vh - 70px);
+        color: #27272A;
+    }
+
+    .user-form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 20px;
+    }
+
+    .user-form-subtitle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .user-form-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        margin: 0 0 8px;
+    }
+
+    .user-form-header p {
+        color: #6B7280;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .btn-back-list {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #FFFFFF;
+        color: #1E1B4B !important;
+        padding: 11px 18px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #DDD8CE;
+        transition: all .25s ease;
+        box-shadow: 0 4px 12px rgba(30, 27, 75, 0.05);
+    }
+
+        .btn-back-list:hover {
+            background: #EEF2FF;
+            border-color: #C7D2FE;
+            color: #3730A3 !important;
+            transform: translateY(-2px);
+        }
+
+    .user-form-card {
+        position: relative;
+        max-width: 780px;
+        background: #FFFFFF;
+        border-radius: 16px;
+        border: 1px solid #E6E2DA;
+        box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
+        overflow: hidden;
+    }
+
+        .user-form-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #1E1B4B 0%, #4338CA 55%, #C25934 100%);
+        }
+
+    .user-form-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+    }
+
+    .user-card-title-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .user-form-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #FEF3C7;
+        border: 1px solid #FDE68A;
+        color: #92400E;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .user-form-card-header h3 {
+        color: #1E1B4B;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .user-form-card-header span {
+        color: #71717A;
+        font-size: 12px;
+    }
+
+    .user-id-pill {
+        background: #F4F2ED;
+        color: #1E1B4B;
+        border: 1px solid #E5E1D8;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .user-form-body {
+        padding: 28px 26px;
+    }
+
+    .user-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 20px;
+    }
+
+    .user-field-full {
+        grid-column: 1 / -1;
+    }
+
+    .user-label {
+        display: block;
+        color: #1E1B4B;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .user-input {
+        width: 100%;
+        height: 44px;
+        padding: 10px 14px;
+        background: #FAF9F6;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        color: #1E1B4B;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all .2s ease;
+        box-sizing: border-box;
+    }
+
+        .user-input:focus {
+            outline: none;
+            background: #FFFFFF;
+            border-color: #4338CA;
+            box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+        }
+
+    .user-readonly-box {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        padding: 0 14px;
+        background: #F4F2ED;
+        border: 1px solid #E5E1D8;
+        border-radius: 9px;
+        color: #6B7280;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .user-check-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 0 14px;
+        background: #FAF9F6;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+    }
+
+        .user-check-box input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #1E1B4B;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .user-check-box span {
+            color: #1E1B4B;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+    .user-validation-summary {
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        color: #BE123C;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+        .user-validation-summary ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+    .user-field-error {
+        display: block;
+        color: #BE123C;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 6px;
+    }
+
+    .user-form-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid #EFECE6;
+        flex-wrap: wrap;
+    }
+
+    .btn-save-user {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #1E1B4B;
+        color: #FFFFFF;
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #1E1B4B;
+        cursor: pointer;
+        transition: all .25s ease;
+        box-shadow: 0 6px 16px rgba(30, 27, 75, 0.16);
+    }
+
+        .btn-save-user:hover {
+            background: #B4532A;
+            border-color: #B4532A;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(180, 83, 42, 0.28);
+        }
+
+        .btn-save-user:active {
+            transform: scale(.97);
+        }
+
+    .btn-cancel-user {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: #F4F2ED;
+        color: #4B5563 !important;
+        border: 1px solid #E5E1D8;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all .2s ease;
+    }
+
+        .btn-cancel-user:hover {
+            background: #E8E4DC;
+            color: #1E1B4B !important;
+        }
+
+    .user-form-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 26px;
+        border-top: 1px solid #EFECE6;
+        background: #FAF9F6;
+    }
+
+        .user-form-footer span {
+            color: #8A8A93;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+    @@media (max-width: 768px) {
+        .user-form-container {
+            padding: 18px 12px;
+        }
+
+        .user-form-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .user-form-header h2 {
+                font-size: 24px;
+            }
+
+        .user-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .user-form-card-header,
+        .user-form-body {
+            padding: 20px 18px;
+        }
+
+        .user-form-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="user-form-container">
+
+    <div class="user-form-header">
+        <div>
+            <span class="user-form-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+            <h2>Editar Usuario</h2>
+            <p>Actualiza los datos, rol o estado de acceso del usuario.</p>
+        </div>
+
+        <div>
+            @Html.ActionLink(
+                "← Volver al listado",
+                "Index",
+                null,
+                new { @class = "btn-back-list" }
+            )
+        </div>
+    </div>
+
+    <div class="user-form-card">
+
+        <div class="user-form-card-header">
+            <div class="user-card-title-group">
+                <div class="user-form-badge">
+                    <span class="glyphicon glyphicon-pencil"></span>
+                </div>
+                <div>
+                    <h3>Modificar información del usuario</h3>
+                    <span>Revisa y guarda los cambios realizados</span>
+                </div>
+            </div>
+
+            <span class="user-id-pill">ID #@Model.UsuarioId</span>
+        </div>
+
+        <div class="user-form-body">
+            @using (Html.BeginForm("Edit", "Usuarios", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.UsuarioId)
+
+                @Html.ValidationSummary(true, "Revisa la información ingresada:", new { @class = "user-validation-summary" })
+
+                <div class="user-grid">
+                    <div class="user-field-full">
+                        @Html.LabelFor(model => model.NombreCompleto, "Nombre completo", new { @class = "user-label" })
+                        @Html.EditorFor(model => model.NombreCompleto, new { htmlAttributes = new { @class = "user-input" } })
+                        @Html.ValidationMessageFor(model => model.NombreCompleto, "", new { @class = "user-field-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(model => model.Correo, "Correo electrónico", new { @class = "user-label" })
+                        @Html.EditorFor(model => model.Correo, new { htmlAttributes = new { @class = "user-input", type = "email" } })
+                        @Html.ValidationMessageFor(model => model.Correo, "", new { @class = "user-field-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(model => model.ContrasenaHash, "Contraseña", new { @class = "user-label" })
+                        @Html.EditorFor(model => model.ContrasenaHash, new { htmlAttributes = new { @class = "user-input" } })
+                        @Html.ValidationMessageFor(model => model.ContrasenaHash, "", new { @class = "user-field-error" })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(model => model.RolId, "Rol asignado", new { @class = "user-label" })
+                        @Html.DropDownList("RolId", null, htmlAttributes: new { @class = "user-input" })
+                        @Html.ValidationMessageFor(model => model.RolId, "", new { @class = "user-field-error" })
+                    </div>
+
+                    <div>
+                        <label class="user-label">Fecha de registro</label>
+                        <div class="user-readonly-box">
+                            @Model.FechaCreacion.ToString("dd/MM/yyyy")
+                        </div>
+                    </div>
+
+                    <div class="user-field-full">
+                        <label class="user-label">Estado de la cuenta</label>
+                        <div class="user-check-box">
+                            @Html.CheckBoxFor(model => model.Activo)
+                            <span>Usuario activo en el sistema</span>
+                        </div>
+                        @Html.ValidationMessageFor(model => model.Activo, "", new { @class = "user-field-error" })
+                    </div>
+                </div>
+
+                <div class="user-form-actions">
+                    <button type="submit" class="btn-save-user">
+                        <span class="glyphicon glyphicon-floppy-disk"></span>
+                        Guardar Cambios
+                    </button>
+
+                    @Html.ActionLink(
+                        "Cancelar",
+                        "Index",
+                        null,
+                        new { @class = "btn-cancel-user" }
+                    )
+                </div>
+            }
+        </div>
+
+        <div class="user-form-footer">
+            <span>HELPDESK · GESTIÓN DE USUARIOS Y PERMISOS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

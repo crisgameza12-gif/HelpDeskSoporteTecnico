@@ -1,0 +1,189 @@
+﻿
+@model HelpDeskSoporteTecnico.HistorialTicket
+
+@{ ViewBag.Title = "Eliminar historial"; }
+
+<style>
+    .his-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .his-subtitle {
+        display: inline-block;
+        padding: 7px 13px;
+        background: #FCE8DF;
+        color: #B4532A;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .his-title {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 25px;
+    }
+
+    .his-card {
+        background: white;
+        border: 1px solid #E7E1D7;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(30,27,75,.06);
+        overflow: hidden;
+        max-width: 850px;
+    }
+
+    .his-card-top {
+        height: 5px;
+        background: linear-gradient(90deg,#1E1B4B,#4338CA,#B4532A);
+    }
+
+    .his-card-body {
+        padding: 28px;
+    }
+
+    .his-warning {
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        color: #991B1B;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .his-row {
+        padding: 13px 0;
+        border-bottom: 1px solid #EEEAE3;
+    }
+
+    .his-label {
+        display: block;
+        color: #78716C;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .his-value {
+        color: #1E1B4B;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .his-btn {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 9px;
+        border: none;
+        text-decoration: none !important;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 8px;
+    }
+
+    .his-btn-delete {
+        background: #B91C1C;
+        color: white;
+    }
+
+    .his-btn-back {
+        background: #FCE8DF;
+        color: #B4532A;
+    }
+
+    .his-footer {
+        text-align: center;
+        color: #A8A29E;
+        font-size: 12px;
+        margin-top: 25px;
+    }
+
+    @@media(max-width:768px) {
+        .his-container {
+            padding: 15px;
+        }
+
+        .his-card-body {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="his-container">
+
+    <span class="his-subtitle">GESTIÓN DE SOPORTE</span>
+    <h2 class="his-title">Eliminar registro del historial</h2>
+
+    <div class="his-card">
+        <div class="his-card-top"></div>
+
+        <div class="his-card-body">
+
+            <div class="his-warning">
+                <strong>¡Atención!</strong>
+                ¿Está seguro de que desea eliminar este registro?
+                Esta acción no se puede deshacer.
+            </div>
+
+            <div class="his-row">
+                <span class="his-label">Identificador del historial</span>
+                <div class="his-value">@Model.HistorialId</div>
+            </div>
+
+            <div class="his-row">
+                <span class="his-label">Ticket</span>
+                <div class="his-value">@Model.TicketId</div>
+            </div>
+
+            <div class="his-row">
+                <span class="his-label">Usuario</span>
+                <div class="his-value">@Model.UsuarioId</div>
+            </div>
+
+            <div class="his-row">
+                <span class="his-label">Acción</span>
+                <div class="his-value">@Model.Accion</div>
+            </div>
+
+            <div class="his-row">
+                <span class="his-label">Detalle</span>
+                <div class="his-value">@Model.Detalle</div>
+            </div>
+
+            <div class="his-row">
+                <span class="his-label">Fecha de registro</span>
+                <div class="his-value">
+                    @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            </div>
+
+            <br />
+
+            @using (Html.BeginForm("Delete", "HistorialTickets",
+                new { id = Model.HistorialId }, FormMethod.Post))
+            {
+@Html.AntiForgeryToken()
+
+                <button type="submit" class="his-btn his-btn-delete">
+                    Sí, eliminar
+                </button>
+
+                                @Html.ActionLink("Cancelar", "Index",
+                                         null,
+                                         new { @class = "his-btn his-btn-back" })            }
+
+        </div>
+    </div>
+
+    <div class="his-footer">
+        HELPDESK · HISTORIAL DE TICKETS
+        <br />
+        Sistema de soporte técnico
+    </div>
+
+</div>

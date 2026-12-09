@@ -1,0 +1,303 @@
+﻿
+@model HelpDeskSoporteTecnico.Categoria
+
+@{ ViewBag.Title = "Detalles de Categoría";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .cat-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .cat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+    .cat-subtitle {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .cat-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .cat-header p {
+        color: #71717A;
+        font-size: 14px;
+    }
+
+    .cat-btn-back, .cat-btn-edit {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 18px;
+        border-radius: 9px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .cat-btn-back {
+        background: #F4F2ED;
+        color: #4B5563 !important;
+        border: 1px solid #E5E1D8;
+    }
+
+    .cat-btn-edit {
+        background: #1E1B4B;
+        color: #FFFFFF !important;
+        border: 1px solid #1E1B4B;
+    }
+
+        .cat-btn-edit:hover {
+            background: #B4532A;
+            border-color: #B4532A;
+        }
+
+    .cat-card {
+        max-width: 800px;
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+    }
+
+        .cat-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+        }
+
+    .cat-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+        gap: 12px;
+    }
+
+        .cat-card-header h3 {
+            color: #1E1B4B;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+    .cat-id {
+        background: #F4F2ED;
+        color: #1E1B4B;
+        border: 1px solid #E5E1D8;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .cat-body {
+        padding: 28px 26px;
+    }
+
+    .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 16px 20px;
+    }
+
+    .cat-field {
+        background: #FAF9F6;
+        border: 1px solid #E5E1D8;
+        border-radius: 9px;
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .cat-full {
+        grid-column: 1/-1;
+    }
+
+    .cat-label {
+        display: block;
+        color: #71717A;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 7px;
+        text-transform: uppercase;
+    }
+
+    .cat-value {
+        color: #1E1B4B;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .cat-active {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #DCFCE7;
+        color: #166534;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .cat-inactive {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #FFF1F2;
+        color: #BE123C;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .cat-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #EFECE6;
+        flex-wrap: wrap;
+    }
+
+    .cat-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .cat-container {
+            padding: 18px 12px;
+        }
+
+        .cat-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cat-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cat-full {
+            grid-column: auto;
+        }
+
+        .cat-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="cat-container">
+
+    <div class="cat-header">
+        <div>
+            <span class="cat-subtitle">CONSULTA DE INFORMACIÓN</span>
+            <h2>Detalles de Categoría</h2>
+            <p>Consulta la información de la categoría registrada.</p>
+        </div>
+
+        @Html.ActionLink("← Volver al listado", "Index", null,
+                 new { @class = "cat-btn-back" })
+    </div>
+
+    <div class="cat-card">
+
+        <div class="cat-card-header">
+            <div>
+                <h3>
+                    <span class="glyphicon glyphicon-folder-open"></span>
+                    Información de la categoría
+                </h3>
+                <span>Datos registrados en el sistema HelpDesk</span>
+            </div>
+
+            <span class="cat-id">ID #@Model.CategoriaId</span>
+        </div>
+
+        <div class="cat-body">
+
+            <div class="cat-grid">
+
+                <div class="cat-field cat-full">
+                    <span class="cat-label">Nombre de la categoría</span>
+                    <div class="cat-value">@Model.NombreCategoria</div>
+                </div>
+
+                <div class="cat-field cat-full">
+                    <span class="cat-label">Descripción</span>
+                    <div class="cat-value">
+                        @(String.IsNullOrWhiteSpace(Model.Descripcion)
+                            ? "Sin descripción registrada"
+                            : Model.Descripcion)
+                    </div>
+                </div>
+
+                <div class="cat-field">
+                    <span class="cat-label">Estado</span>
+                    <div class="cat-value">
+                        @if (Model.Activa)
+                        {
+            <span class="cat-active">Activa</span> }
+                        else
+                        {
+            <span class="cat-inactive">Inactiva</span>}
+                    </div>
+                </div>
+
+                <div class="cat-field">
+                    <span class="cat-label">Identificador</span>
+                    <div class="cat-value">#@Model.CategoriaId</div>
+                </div>
+
+            </div>
+
+            <div class="cat-actions">
+
+                @Html.ActionLink("Editar Categoría", "Edit",
+                         new { id = Model.CategoriaId },
+                         new { @class = "cat-btn-edit" })
+
+                @Html.ActionLink("Volver al listado", "Index", null,
+                         new { @class = "cat-btn-back" })
+
+            </div>
+
+        </div>
+
+        <div class="cat-footer">
+            <span>HELPDESK · GESTIÓN DE CATEGORÍAS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+</div>

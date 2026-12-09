@@ -1,0 +1,587 @@
+﻿@{
+    bool estaLogueado = Session["UsuarioId"] != null;
+    string rolActual = (Session["Rol"] as string ?? "").Trim();
+
+    bool esAdmin = string.Equals(rolActual, "Administrador", StringComparison.OrdinalIgnoreCase);
+    bool esTecnico = string.Equals(rolActual, "Técnico", StringComparison.OrdinalIgnoreCase)
+                  || string.Equals(rolActual, "Tecnico", StringComparison.OrdinalIgnoreCase);
+    bool esSolicitante = string.Equals(rolActual, "Solicitante", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Help Desk | Nexus Tech Solutions</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        /* =====================================
+           NEXUS TECH SOLUTIONS - LAYOUT GLOBAL
+           Índigo Profundo + Cobre Editorial + Piedra
+        ===================================== */
+
+        body.nexus-body {
+            padding-top: 64px;
+            background-color: #F6F5F1;
+            color: #27272A;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        /* BARRA SUPERIOR */
+        .navbar.nexus-navbar {
+            background: rgba(20, 18, 46, 0.96);
+            backdrop-filter: blur(8px);
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 24px rgba(20, 18, 46, 0.18);
+            min-height: 64px;
+            margin-bottom: 0;
+        }
+
+            .navbar.nexus-navbar::after {
+                content: "";
+                display: block;
+                height: 2px;
+                width: 100%;
+                background: linear-gradient(90deg, #1E1B4B 0%, #4338CA 50%, #C25934 100%);
+            }
+
+            .navbar.nexus-navbar > .container {
+                width: 100%;
+                max-width: 1440px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+        .nexus-navbar .navbar-header {
+            display: flex;
+            align-items: center;
+            height: 62px;
+        }
+
+        .nexus-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 10px 6px 0;
+            text-decoration: none !important;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+            .nexus-brand:hover {
+                transform: translateY(-1px);
+            }
+
+        .nexus-brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(194, 89, 52, 0.55);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+        }
+
+        .nexus-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .nexus-brand-title {
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+        }
+
+        .nexus-brand-sub {
+            color: #E59879;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* ENLACES DE NAVEGACIÓN */
+        .nexus-navbar .navbar-nav {
+            margin-top: 11px;
+            margin-bottom: 11px;
+        }
+
+            .nexus-navbar .navbar-nav > li > a {
+                color: #D4D4D8 !important;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 8px 9px;
+                margin: 0 1px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                position: relative;
+                white-space: nowrap;
+                line-height: 1.2;
+            }
+
+                .nexus-navbar .navbar-nav > li > a:hover,
+                .nexus-navbar .navbar-nav > li > a:focus {
+                    color: #FFFFFF !important;
+                    background-color: rgba(255, 255, 255, 0.08) !important;
+                }
+
+                .nexus-navbar .navbar-nav > li > a:active {
+                    color: #F7DDD2 !important;
+                    background-color: rgba(194, 89, 52, 0.22) !important;
+                }
+
+        .nexus-user-info {
+            color: #E59879;
+            display: inline-block;
+            padding: 9px 8px;
+            font-size: 11.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .nexus-logout-btn {
+            background: rgba(194, 89, 52, 0.22) !important;
+            color: #F7DDD2 !important;
+            border: 1px solid rgba(194, 89, 52, 0.5);
+            border-radius: 8px;
+            padding: 7px 11px !important;
+            margin-top: 1px !important;
+            margin-left: 4px !important;
+            font-size: 11.5px !important;
+            white-space: nowrap;
+        }
+
+        /* BOTÓN MÓVIL */
+        .nexus-navbar .navbar-toggle {
+            border-color: rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            margin-top: 14px;
+        }
+
+            .nexus-navbar .navbar-toggle:hover,
+            .nexus-navbar .navbar-toggle:focus {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+        /* CONTENEDOR PRINCIPAL */
+        .nexus-main-wrapper {
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+        }
+
+        /* PIE DE PÁGINA */
+        .nexus-footer {
+            background: #14122E;
+            color: #A1A1AA;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 28px;
+            font-size: 12px;
+        }
+
+        .nexus-footer-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nexus-footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #F4F4F5;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+        }
+
+        .nexus-footer-logo {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid rgba(194, 89, 52, 0.45);
+        }
+
+        .nexus-footer-copy {
+            color: #9CA3AF;
+            font-size: 11.5px;
+        }
+
+        /* MODAL DE CONFIRMACIÓN NEXUS TECH */
+        .nexus-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 18, 46, 0.62);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+            animation: nexusFadeIn 0.18s ease-out;
+        }
+
+            .nexus-modal-backdrop.active {
+                display: flex;
+            }
+
+        .nexus-modal-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 16px;
+            border: 1px solid #E6E2DA;
+            box-shadow: 0 20px 45px rgba(20, 18, 46, 0.28);
+            overflow: hidden;
+            animation: nexusScaleIn 0.2s ease-out;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+            .nexus-modal-card::before {
+                content: "";
+                display: block;
+                height: 4px;
+                width: 100%;
+                background: linear-gradient(90deg, #1E1B4B 0%, #4338CA 50%, #C25934 100%);
+            }
+
+        .nexus-modal-body {
+            padding: 26px 26px 20px;
+            text-align: center;
+        }
+
+        .nexus-modal-icon {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            color: #BE123C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .nexus-modal-title {
+            color: #1E1B4B;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .nexus-modal-text {
+            color: #52525B;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .nexus-modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 26px 24px;
+            background: #FAF9F6;
+            border-top: 1px solid #EFECE6;
+        }
+
+        .nexus-modal-btn-cancel {
+            padding: 10px 18px;
+            border-radius: 9px;
+            background: #FFFFFF;
+            color: #3F3F46;
+            border: 1px solid #DCD6CA;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .nexus-modal-btn-cancel:hover {
+                background: #F4F2ED;
+                color: #1E1B4B;
+            }
+
+        .nexus-modal-btn-confirm {
+            padding: 10px 20px;
+            border-radius: 9px;
+            background: #BE123C;
+            color: #FFFFFF;
+            border: 1px solid #BE123C;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(190, 18, 60, 0.22);
+        }
+
+            .nexus-modal-btn-confirm:hover {
+                background: #9F1239;
+                border-color: #9F1239;
+                transform: translateY(-1px);
+            }
+
+        @@keyframes nexusFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes nexusScaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @@media (max-width: 1280px) {
+            .nexus-navbar .navbar-nav > li > a {
+                padding: 8px 7px;
+                font-size: 11.5px;
+            }
+        }
+
+        @@media (max-width: 767px) {
+            body.nexus-body {
+                padding-top: 64px;
+            }
+
+            .nexus-navbar .navbar-nav {
+                margin: 8px 0;
+            }
+
+                .nexus-navbar .navbar-nav > li > a {
+                    padding: 10px 14px;
+                    margin: 2px 0;
+                }
+
+            .nexus-logout-btn {
+                margin-left: 0 !important;
+                margin-top: 6px !important;
+                display: inline-block;
+            }
+
+            .nexus-footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="nexus-body">
+    <div class="navbar navbar-inverse navbar-fixed-top nexus-navbar">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="@Url.Action("Index", "Home", new { area = "" })" class="nexus-brand" title="Inicio - Nexus Tech Solutions">
+                    <img src="@Url.Content("~/Imagenes/nexus-luxury-logo.png")" alt="Nexus Tech Solutions Logo" class="nexus-brand-logo" />
+                    <span class="nexus-brand-text">
+                        <span class="nexus-brand-title">NEXUS TECH</span>
+                        <span class="nexus-brand-sub">HelpDesk Solutions</span>
+                    </span>
+                </a>
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Inicio", "Index", "Home")</li>
+                    <li>@Html.ActionLink("Acerca de", "About", "Home")</li>
+                    <li>@Html.ActionLink("Contacto", "Contact", "Home")</li>
+
+                    @if (estaLogueado)
+                    {
+                        if (esAdmin)
+                        {
+                            <li>@Html.ActionLink("Dashboard", "Index", "Dashboard")</li>
+                            <li>@Html.ActionLink("Tickets", "Index", "Tickets")</li>
+                            <li>@Html.ActionLink("Comentarios", "Index", "Comentarios")</li>
+                            <li>@Html.ActionLink("HistorialTickets", "Index", "HistorialTickets")</li>
+                            <li>@Html.ActionLink("Categorias", "Index", "Categorias")</li>
+                            <li>@Html.ActionLink("Usuarios", "Index", "Usuarios")</li>
+                            <li>@Html.ActionLink("Roles", "Index", "Roles")</li>
+                        }
+                        else if (esTecnico)
+                        {
+                            <li>@Html.ActionLink("Tickets", "Index", "Tickets")</li>
+                            <li>@Html.ActionLink("Comentarios", "Create", "Comentarios")</li>
+                            <li>@Html.ActionLink("HistorialTickets", "Index", "HistorialTickets")</li>
+                        }
+                        else if (esSolicitante)
+                        {
+                            <li>@Html.ActionLink("Tickets", "Index", "Tickets")</li>
+                            <li>@Html.ActionLink("Comentarios", "Index", "Comentarios")</li>
+                        }
+                    }
+                    else
+                    {
+                        <li>@Html.ActionLink("Login", "Index", "Login")</li>
+                    }
+                </ul>
+
+                @if (estaLogueado)
+                {
+                    <ul class="nav navbar-nav navbar-right">
+                        <li>
+                            <span class="nexus-user-info">
+                                @Session["NombreCompleto"] (@rolActual)
+                            </span>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Logout", "Login")" class="nexus-logout-btn">
+                                Salir
+                            </a>
+                        </li>
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="nexus-main-wrapper">
+        @RenderBody()
+    </div>
+
+    <footer class="nexus-footer">
+        <div class="nexus-footer-inner">
+            <div class="nexus-footer-brand">
+                <img src="@Url.Content("~/Imagenes/nexus-luxury-logo.png")" alt="Nexus Tech Solutions" class="nexus-footer-logo" />
+                <span>NEXUS TECH SOLUTIONS</span>
+            </div>
+            <div class="nexus-footer-copy">
+                &copy; @DateTime.Now.Year - NEXUS TECH SOLUTIONS · Sistema de Gestión de Tickets
+            </div>
+        </div>
+    </footer>
+
+    <div id="nexusConfirmModal" class="nexus-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="nexus-modal-card">
+            <div class="nexus-modal-body">
+                <div class="nexus-modal-icon">
+                    <span class="glyphicon glyphicon-trash"></span>
+                </div>
+                <h4 id="nexusModalTitle" class="nexus-modal-title">Confirmar eliminación</h4>
+                <p id="nexusModalMessage" class="nexus-modal-text">¿Está seguro de eliminar este registro? Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="nexus-modal-actions">
+                <button type="button" class="nexus-modal-btn-cancel" onclick="cerrarModalNexus()">
+                    Cancelar
+                </button>
+                <button type="button" id="nexusModalConfirmBtn" class="nexus-modal-btn-confirm">
+                    Sí, eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+<script>
+    var _nexusAccionConfirmada = null;
+
+    function abrirConfirmacionNexus(mensaje, titulo, accion) {
+        var modal = document.getElementById("nexusConfirmModal");
+        if (!modal) return;
+
+        document.getElementById("nexusModalTitle").textContent = titulo || "Eliminar registro";
+        document.getElementById("nexusModalMessage").textContent = mensaje || "¿Está seguro de eliminar este registro?";
+        _nexusAccionConfirmada = accion;
+        modal.classList.add("active");
+
+        var btnConfirmar = document.getElementById("nexusModalConfirmBtn");
+        if (btnConfirmar) {
+            btnConfirmar.focus();
+        }
+    }
+
+    function cerrarModalNexus() {
+        var modal = document.getElementById("nexusConfirmModal");
+        if (modal) {
+            modal.classList.remove("active");
+        }
+        _nexusAccionConfirmada = null;
+    }
+
+    (function inicializarModalNexus() {
+        var btnConfirmar = document.getElementById("nexusModalConfirmBtn");
+        var backdrop = document.getElementById("nexusConfirmModal");
+
+        if (btnConfirmar) {
+            btnConfirmar.addEventListener("click", function () {
+                var callback = _nexusAccionConfirmada;
+                cerrarModalNexus();
+                if (typeof callback === "function") {
+                    callback();
+                }
+            });
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener("click", function (e) {
+                if (e.target === this) {
+                    cerrarModalNexus();
+                }
+            });
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                cerrarModalNexus();
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("[onclick*='confirm(']").forEach(function (el) {
+                var attr = el.getAttribute("onclick") || "";
+                var match = attr.match(/confirm\(['"]([^'"]+)['"]\)/);
+                var mensaje = match ? match[1] : "¿Está seguro de eliminar este registro?";
+
+                el.removeAttribute("onclick");
+
+                el.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    var elemento = this;
+
+                    abrirConfirmacionNexus(mensaje, "Eliminar registro", function () {
+                        if (elemento.tagName === "A" && elemento.href) {
+                            window.location.href = elemento.href;
+                        } else if (elemento.form) {
+                            elemento.form.submit();
+                        } else if (elemento.closest("form")) {
+                            elemento.closest("form").submit();
+                        }
+                    });
+                });
+            });
+        });
+    })();
+</script>
+</body>
+</html>

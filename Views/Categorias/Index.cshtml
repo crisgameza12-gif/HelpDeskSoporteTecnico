@@ -1,0 +1,472 @@
+﻿
+@model IEnumerable<HelpDeskSoporteTecnico.Categoria>
+
+@{ ViewBag.Title = "Gestión de Categorías";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .cat-index-container {
+        padding: 32px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .cat-index-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+    .cat-index-subtitle {
+        display: inline-block;
+        color: #B4532A;
+        background: #FDF1EC;
+        border: 1px solid #F7DDD2;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .cat-index-header h2 {
+        color: #1E1B4B;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .cat-index-header p {
+        color: #71717A;
+        font-size: 14px;
+    }
+
+    .cat-btn-create {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #1E1B4B;
+        color: #FFFFFF !important;
+        padding: 12px 20px;
+        border-radius: 9px;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all .25s ease;
+        white-space: nowrap;
+        box-shadow: 0 6px 16px rgba(30,27,75,.15);
+    }
+
+        .cat-btn-create:hover {
+            background: #B4532A;
+            transform: translateY(-2px);
+        }
+
+    .cat-index-card {
+        background: #FFFFFF;
+        border: 1px solid #E6E2DA;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(30,27,75,.05);
+    }
+
+        .cat-index-card::before {
+            content: "";
+            display: block;
+            height: 4px;
+            background: linear-gradient(90deg,#1E1B4B,#4338CA,#C25934);
+        }
+
+    .cat-index-card-header {
+        padding: 22px 26px;
+        border-bottom: 1px solid #EFECE6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+        .cat-index-card-header h3 {
+            color: #1E1B4B;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+        }
+
+        .cat-index-card-header span {
+            color: #71717A;
+            font-size: 12px;
+        }
+
+    .cat-search {
+        width: 260px;
+        max-width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #DCD6CA;
+        border-radius: 9px;
+        background: #FAF9F6;
+        color: #1E1B4B;
+        outline: none;
+    }
+
+        .cat-search:focus {
+            border-color: #4338CA;
+            box-shadow: 0 0 0 3px rgba(67,56,202,.12);
+        }
+
+    .cat-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .cat-table {
+        width: 100%;
+        min-width: 700px;
+        border-collapse: collapse;
+    }
+
+        .cat-table thead {
+            background: #F4F2ED;
+        }
+
+        .cat-table th {
+            padding: 15px;
+            color: #1E1B4B;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            text-transform: uppercase;
+            border-bottom: 1px solid #E5E1D8;
+        }
+
+        .cat-table td {
+            padding: 16px 15px;
+            color: #4B5563;
+            font-size: 13px;
+            border-bottom: 1px solid #EFECE6;
+            vertical-align: middle;
+        }
+
+        .cat-table tbody tr:hover {
+            background: #FAF9F6;
+        }
+
+    .cat-number {
+        display: inline-block;
+        background: #EEF2FF;
+        color: #3730A3;
+        border-radius: 7px;
+        padding: 6px 9px;
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .cat-name {
+        color: #1E1B4B;
+        font-weight: 700;
+    }
+
+    .cat-description {
+        display: block;
+        max-width: 280px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .cat-active {
+        display: inline-block;
+        background: #DCFCE7;
+        color: #166534;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .cat-inactive {
+        display: inline-block;
+        background: #FFF1F2;
+        color: #BE123C;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .cat-actions {
+        display: flex;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .cat-action {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        text-decoration: none !important;
+        border: 1px solid transparent;
+    }
+
+    .cat-action-details {
+        background: #EEF2FF;
+        color: #3730A3 !important;
+        border-color: #C7D2FE;
+    }
+
+    .cat-action-edit {
+        background: #FEF3C7;
+        color: #92400E !important;
+        border-color: #FDE68A;
+    }
+
+    .cat-action-delete {
+        background: #FFF1F2;
+        color: #BE123C !important;
+        border-color: #FECDD3;
+    }
+
+    .cat-action:hover {
+        transform: translateY(-2px);
+        filter: brightness(.95);
+    }
+
+    .cat-empty {
+        padding: 45px 20px !important;
+        text-align: center;
+        color: #71717A !important;
+    }
+
+        .cat-empty .glyphicon {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+            color: #C4B5FD;
+        }
+
+    .cat-index-footer {
+        padding: 14px 26px;
+        background: #FAF9F6;
+        border-top: 1px solid #EFECE6;
+        display: flex;
+        justify-content: space-between;
+        color: #8A8A93;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    @@media(max-width:768px) {
+        .cat-index-container {
+            padding: 18px 12px;
+        }
+
+        .cat-index-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .cat-index-header h2 {
+                font-size: 24px;
+            }
+
+        .cat-index-card-header {
+            padding: 18px;
+        }
+
+        .cat-search {
+            width: 100%;
+        }
+
+        .cat-index-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="cat-index-container">
+
+    <div class="cat-index-header">
+
+        <div>
+            <span class="cat-index-subtitle">ADMINISTRACIÓN DEL SISTEMA</span>
+
+            <h2>Gestión de Categorías</h2>
+
+            <p>Administra las categorías utilizadas en las solicitudes de soporte.</p>
+        </div>
+
+        @Html.ActionLink(
+                 "＋ Crear Categoría",
+                 "Create",
+                 null,
+                 new { @class = "cat-btn-create" }
+             )
+
+    </div>
+
+    <div class="cat-index-card">
+
+        <div class="cat-index-card-header">
+
+            <div>
+                <h3>
+                    <span class="glyphicon glyphicon-folder-open"></span>
+                    Listado de categorías
+                </h3>
+
+                <span>Consulta, modifica y administra las categorías registradas.</span>
+            </div>
+
+            <input type="text"
+                   id="buscarCategoria"
+                   class="cat-search"
+                   placeholder="Buscar categoría..."
+                   autocomplete="off" />
+
+        </div>
+
+        <div class="cat-table-wrapper">
+
+            <table class="cat-table" id="tablaCategorias">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+        <tr>
+
+            <td>
+                <span class="cat-number">
+                    #@item.CategoriaId
+                </span>
+            </td>
+
+            <td>
+                <span class="cat-name">
+                    @item.NombreCategoria
+                </span>
+            </td>
+
+            <td>
+                <span class="cat-description"
+                      title="@item.Descripcion">
+                    @item.Descripcion
+                </span>
+            </td>
+
+            <td>
+                @if (item.Activa)
+                {
+<span class="cat-active">Activa</span> }
+                    else
+                    {
+<span class="cat-inactive">Inactiva</span>}
+            </td>
+
+            <td>
+                <div class="cat-actions">
+
+                    @Html.ActionLink(
+                             " ",
+                             "Details",
+                             new { id = item.CategoriaId },
+                             new
+                             {
+                                 @class = "cat-action cat-action-details glyphicon glyphicon-eye-open",
+                                 title = "Ver detalles"
+                             }
+                         )
+
+                    @Html.ActionLink(
+                             " ",
+                             "Edit",
+                             new { id = item.CategoriaId },
+                             new
+                             {
+                                 @class = "cat-action cat-action-edit glyphicon glyphicon-pencil",
+                                 title = "Editar categoría"
+                             }
+                         )
+
+                    @Html.ActionLink(
+                             " ",
+                             "Delete",
+                             new { id = item.CategoriaId },
+                             new
+                             {
+                                 @class = "cat-action cat-action-delete glyphicon glyphicon-trash",
+                                 title = "Eliminar categoría"
+                             }
+                         )
+
+                </div>
+            </td>
+
+        </tr> }
+                    }
+                    else
+                    {
+        <tr>
+            <td colspan="5" class="cat-empty">
+                <span class="glyphicon glyphicon-folder-open"></span>
+                <strong>No hay categorías registradas.</strong>
+                <p>Registra una nueva categoría para comenzar.</p>
+            </td>
+        </tr>}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="cat-index-footer">
+            <span>HELPDESK · GESTIÓN DE CATEGORÍAS</span>
+            <span>Sistema de soporte técnico</span>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>$(document).ready(function () {
+
+            $("#buscarCategoria").on("keyup", function () {
+
+                var valor = $(this).val().toLowerCase();
+
+                $("#tablaCategorias tbody tr").each(function () {
+
+                    var contenido = $(this).text().toLowerCase();
+
+                    $(this).toggle(contenido.indexOf(valor) > -1);
+
+                });
+
+            });
+
+        });</script>
+}

@@ -1,0 +1,273 @@
+﻿
+@{ ViewBag.Title = "Contacto"; }
+
+<style>
+    .nexus-contact {
+        padding: 35px;
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(180deg,#F6F5F1,#EFECE6);
+    }
+
+    .nexus-contact-header {
+        margin-bottom: 30px;
+    }
+
+    .nexus-contact-subtitle {
+        display: inline-block;
+        padding: 7px 13px;
+        background: #FCE8DF;
+        color: #B4532A;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .nexus-contact-title {
+        color: #1E1B4B;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 0 0 12px;
+    }
+
+    .nexus-contact-description {
+        color: #78716C;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .nexus-contact-card {
+        background: white;
+        border: 1px solid #E7E1D7;
+        border-radius: 16px;
+        padding: 25px;
+        height: 100%;
+        box-shadow: 0 8px 24px rgba(30,27,75,.06);
+        transition: transform .2s;
+        margin-bottom: 20px;
+    }
+
+        .nexus-contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .nexus-contact-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        background: #FCE8DF;
+        color: #B4532A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 18px;
+    }
+
+    .nexus-contact-card h3 {
+        color: #1E1B4B;
+        font-size: 17px;
+        font-weight: 800;
+        min-height: 40px;
+        line-height: 1.4;
+    }
+
+    .nexus-contact-phone,
+    .nexus-contact-email {
+        display: block;
+        font-weight: 700;
+        margin-top: 15px;
+        text-decoration: none !important;
+        overflow-wrap: anywhere;
+    }
+
+    .nexus-contact-phone {
+        color: #4338CA;
+        font-size: 20px;
+    }
+
+    .nexus-contact-email {
+        color: #B4532A;
+        font-size: 14px;
+    }
+
+        .nexus-contact-phone:hover,
+        .nexus-contact-email:hover {
+            color: #1E1B4B;
+        }
+
+    .nexus-contact-role {
+        color: #A8A29E;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .nexus-contact-info {
+        background: linear-gradient(135deg,#17163D,#4338CA);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+        .nexus-contact-info h3 {
+            color: #E9A477;
+            font-weight: 800;
+        }
+
+        .nexus-contact-info p {
+            color: #E5E4F4;
+            line-height: 1.7;
+        }
+
+    .nexus-contact-footer {
+        text-align: center;
+        color: #A8A29E;
+        font-size: 12px;
+        margin-top: 30px;
+    }
+
+    @@media(max-width:768px) {
+        .nexus-contact {
+            padding: 15px;
+        }
+
+        .nexus-contact-title {
+            font-size: 25px;
+        }
+    }
+</style>
+
+<div class="nexus-contact">
+
+    <div class="nexus-contact-header">
+        <span class="nexus-contact-subtitle">
+            NEXUS TECH SOLUTIONS
+        </span>
+
+        <h2 class="nexus-contact-title">
+            Contáctenos
+        </h2>
+
+        <p class="nexus-contact-description">
+            Estamos para ayudarte. Comunícate con nuestro equipo
+            para obtener información sobre nuestros servicios y
+            soluciones tecnológicas.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <!-- CONTACTO 1: EMILY -->
+        <div class="col-md-4">
+            <div class="nexus-contact-card">
+
+                <div class="nexus-contact-icon">
+                    <span class="glyphicon glyphicon-user"></span>
+                </div>
+
+                <span class="nexus-contact-role">
+                    Equipo NEXUS
+                </span>
+
+                <h3>EMILY THAMARA MARIN ELIZONDO</h3>
+
+                <a href="tel:87882516" class="nexus-contact-phone">
+                    <span class="glyphicon glyphicon-earphone"></span>
+                    8788 2516
+                </a>
+
+                <a href="mailto:Emitama10@gmail.com"
+                   class="nexus-contact-email">
+                    <span class="glyphicon glyphicon-envelope"></span>
+                    Emitama10@gmail.com
+                </a>
+
+            </div>
+        </div>
+
+        <!-- CONTACTO 2: MARIA -->
+        <div class="col-md-4">
+            <div class="nexus-contact-card">
+
+                <div class="nexus-contact-icon">
+                    <span class="glyphicon glyphicon-user"></span>
+                </div>
+
+                <span class="nexus-contact-role">
+                    Equipo NEXUS
+                </span>
+
+                <h3>MARIA LIZETH CALDERON LOPEZ</h3>
+
+                <a href="tel:70174041" class="nexus-contact-phone">
+                    <span class="glyphicon glyphicon-earphone"></span>
+                    7017 4041
+                </a>
+
+                <a href="mailto:mlcalderonlopez1102@gmail.com"
+                   class="nexus-contact-email">
+                    <span class="glyphicon glyphicon-envelope"></span>
+                    mlcalderonlopez1102@gmail.com
+                </a>
+
+            </div>
+        </div>
+
+        <!-- CONTACTO 3: CRISTHOPHER -->
+        <div class="col-md-4">
+            <div class="nexus-contact-card">
+
+                <div class="nexus-contact-icon">
+                    <span class="glyphicon glyphicon-user"></span>
+                </div>
+
+                <span class="nexus-contact-role">
+                    Equipo NEXUS
+                </span>
+
+                <h3>CRISTHOPHER ANDRES GAMBOA MEZA</h3>
+
+                <a href="tel:61866268" class="nexus-contact-phone">
+                    <span class="glyphicon glyphicon-earphone"></span>
+                    6186 6268
+                </a>
+
+                <a href="mailto:crisgameza12@gmail.com"
+                   class="nexus-contact-email">
+                    <span class="glyphicon glyphicon-envelope"></span>
+                    crisgameza12@gmail.com
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nexus-contact-info">
+
+        <h3>NEXUS TECH SOLUTIONS</h3>
+
+        <p>
+            Conectamos ideas, creamos soluciones.
+        </p>
+
+        <p>
+            Nuestro compromiso es ofrecer soluciones tecnológicas
+            innovadoras que faciliten los procesos y mejoren
+            la productividad de nuestros clientes.
+        </p>
+
+    </div>
+
+    <div class="nexus-contact-footer">
+        <strong>NEXUS TECH SOLUTIONS</strong>
+        <br />
+        Sistema de soporte técnico · NEXUS HelpDesk
+        <br />
+        © @DateTime.Now.Year - Todos los derechos reservados.
+    </div>
+
+</div>
